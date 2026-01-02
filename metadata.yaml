@@ -4,32 +4,32 @@
 # - LES CHAMPS OBLIGATOIRES SONT INDIQUÉS PAR [!]
 # - NE SUPPRIMEZ PAS LES CHAMPS VIDES laissez par exemple,    abstract: "" 
 # ----------------------------------
-title: "[!] Title of your game"  # Le titre tel qu'il apparaîtra lors de la présentation
-abstract: "In this game, you play as a hero who must save the world from impending doom." # Résumé de votre jeu
-team:  "[!] Name of your dev team"  # Le nom de votre équipe tel qu'il apparaîtra à la présentation
-motto: "Yeah, well, you know, that's just, like, your opinion, man." # Le slogan de votre équipe
+title: "Titre provisoire"  # Le titre tel qu'il apparaîtra lors de la présentation
+abstract: "..." # Résumé de votre jeu
+team:  "Poupoule et Poulette"  # Le nom de votre équipe tel qu'il apparaîtra à la présentation
+motto: "Cot cot cot" # Le slogan de votre équipe
 members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
   # --- Premier membre ---
-  - firstname: "[!] First Name"   # Prénom
-    lastname: "[!] Last Name"     # Nom
-    nickname: "Nickname"          # Pseudo
-    group: "[!] INF_Sx_yZ"        # Groupe de TP (Ex : INF_S2_3A)
-    bestgame: "Target Renegade"   # Jeu préféré de tous les temps
-    momentgame: "Jupyter"         # Jeu préféré du moment
-    ostgame: "Save The Poulettes" # Bande son / musique de jeu vidéo préférée
-    character: "Fruity Franck"    # Personnage de jeu vidéo préféré
+  - firstname: "Lizéa"   # Prénom
+    lastname: "Delay"     # Nom
+    nickname: "Poulette"          # Pseudo
+    group: "INF_S5_1A"        # Groupe de TP (Ex : INF_S2_3A)
+    bestgame: "Pokémone"   # Jeu préféré de tous les temps
+    momentgame: "Pikmin"         # Jeu préféré du moment
+    ostgame: "Hoyo-mix - White Night" # Bande son / musique de jeu vidéo préférée
+    character: ""    # Personnage de jeu vidéo préféré
   # --- Deuxième membre ---
-  - firstname: "[!]First Name"             # Prénom
-    lastname: "[!]Last Name"               # Nom
-    nickname: "Nickname"                   # Pseudo
-    group: "[!]INF_Sx_yZ"                  # Groupe de TP (Ex : INF_S4_2B)
-    bestgame: "Frogger"                    # Jeu préféré de tous les temps
-    momentgame: "Didier Gillard Simulator" # Jeu préféré du moment
-    ostgame: "Arkanoid Ending theme"       # Bande son / musique de jeu vidéo préférée
-    character: "The square"                # Personnage préféré
-engine: "Unity" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Unity" "Unreal" "Custom/Python" "Custom/Javascript")
+  - firstname: "Juliette"             # Prénom
+    lastname: "Fourcart"               # Nom
+    nickname: "Poupoule"                   # Pseudo
+    group: "INF_S5_1A"                  # Groupe de TP (Ex : INF_S4_2B)
+    bestgame: "HADES II"                    # Jeu préféré de tous les temps
+    momentgame: "Hello Kitty Island Adventure" # Jeu préféré du moment
+    ostgame: "I Am Gonna Claw (Out your eyes then drown you to death) - Hades II"       # Bande son / musique de jeu vidéo préférée
+    character: "Harmonie (Super Mario Galaxy)"                # Personnage préféré
+engine: "??" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Unity" "Unreal" "Custom/Python" "Custom/Javascript")
 credits:
   - audio: "self production"                          # Audio
   - graphics: "self production"                       # Graphismes
-  - thanks: "My friends, my family, and Eric Cantona" # Remerciements
+  - thanks: "..." # Remerciements
 message: "?" # Information ou message à ajouter, et qui ne correspondait à aucun item de ce template

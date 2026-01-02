@@ -17,7 +17,7 @@ members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
     bestgame: "Pokémone"   # Jeu préféré de tous les temps
     momentgame: "Pikmin"         # Jeu préféré du moment
     ostgame: "Hoyo-mix - White Night" # Bande son / musique de jeu vidéo préférée
-    character: ""    # Personnage de jeu vidéo préféré
+    character: "Xiao (Genshin Impact)"    # Personnage de jeu vidéo préféré
   # --- Deuxième membre ---
   - firstname: "Juliette"             # Prénom
     lastname: "Fourcart"               # Nom

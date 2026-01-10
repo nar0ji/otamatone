@@ -1,9 +1,10 @@
 import pygame
 import sys
 import random
-from portail.PortailGame import PortailGame
-from meteor.MeteorGame import MeteorGame
-from poule.ChickenGame import ChickenGame
+from game.portail.PortailGame import PortailGame
+from game.meteor.MeteorGame import MeteorGame
+from game.poule.ChickenGame import ChickenGame
+from game.equilibre.EquilibreGame import EquilibreGame
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
@@ -12,11 +13,11 @@ class GameLauncher:
         self.running = True
 
         # Liste de tous les mini-jeux disponibles
-        self.all_games = [MeteorGame, PortailGame, ChickenGame]
+        self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame]
 
     def run(self):
         # Choisir mini-jeux aléatoires sans répétition
-        games_to_play = random.sample(self.all_games, 2)
+        games_to_play = random.sample(self.all_games, 3)
         difficulty = 0
 
         for game_class in games_to_play:

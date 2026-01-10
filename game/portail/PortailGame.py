@@ -1,0 +1,82 @@
+import pygame
+import sys
+from Vaiseau import Vaiseau
+from Portail import Portail
+
+class PortailGame:
+    def __init__(self, difficulty):
+        pygame.init()
+
+        # Fenêtre
+        self.WIDTH, self.HEIGHT = 800, 600
+        self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
+        pygame.display.set_caption("Stabilise le portail")
+
+        self.clock = pygame.time.Clock()
+
+        self.difficulty = difficulty
+
+        # Paramètres jeu
+        self.max_size = 500
+        self.speed = 500 + difficulty * 100
+
+        self.last_time = pygame.time.get_ticks()
+
+        self.start_time = pygame.time.get_ticks()
+        self.game_duration = 5000
+
+        self.vaiseau = Vaiseau(difficulty, self.WIDTH, self.HEIGHT)
+        self.portail = Portail(difficulty, self.WIDTH, self.HEIGHT)
+
+        self.running = True
+        self.game_over = False
+
+
+    def handle_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+                sys.exit()
+
+    def update(self):
+        current_time = pygame.time.get_ticks()
+        delta = (current_time - self.last_time) / 1000
+        self.last_time = current_time
+
+        self.vaiseau.update(delta)
+        self.portail.update(delta)
+
+        # collision check
+        distance = self.vaiseau.center.distance_to(self.portail.center)
+        if distance <= (self.vaiseau.size / 2 + self.portail.size / 2):
+            print("PORTAIL TOUCHÉ ! GAGNÉ")
+            self.running = False
+            self.game_over = False
+
+        if current_time - self.start_time >= self.game_duration:
+            self.running = False
+
+    def draw(self):
+        self.screen.fill((0, 0, 0))
+        self.vaiseau.draw(self.screen)
+        self.portail.draw(self.screen)
+
+        pygame.display.flip()
+
+    def run(self):
+        while self.running and not self.game_over:
+            self.handle_events()
+            self.update()
+            self.draw()
+            self.clock.tick(60)
+
+        self.end_screen()
+
+    def end_screen(self):
+        print("GAME OVER" if self.game_over else "FIN DU JEU")
+        pygame.quit()
+
+
+if __name__ == "__main__":
+    game = PortailGame(2)
+    game.run()

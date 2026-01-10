@@ -7,17 +7,17 @@ class MeteorGame:
         pygame.init()
 
         # Fenêtre
-        self.WIDTH, self.HEIGHT = 800, 600
+        self.WIDTH, self.HEIGHT = 1200, 800
         self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
-        pygame.display.set_caption("Mini jeu météorites")
+        pygame.display.set_caption("Détruit les météorites")
 
         self.clock = pygame.time.Clock()
 
         self.difficulty = difficulty
 
         # Paramètres jeu
-        self.max_size = 500
-        self.speed = 500 + difficulty * 100
+        self.max_size = 800
+        self.speed = 400 + difficulty * 100
 
         self.last_time = pygame.time.get_ticks()
 
@@ -25,7 +25,6 @@ class MeteorGame:
         self.meteor_count = 0
 
         self.start_time = pygame.time.get_ticks()
-        self.game_duration = 5000
 
         self.running = True
         self.game_over = False
@@ -60,7 +59,7 @@ class MeteorGame:
             if self.meteor.size >= self.max_size:
                 self.game_over = True
 
-        if pygame.time.get_ticks() - self.start_time >= self.game_duration:
+        if pygame.time.get_ticks() - self.start_time >= 5000:
             self.running = False
 
     def draw(self):
@@ -89,5 +88,5 @@ class MeteorGame:
 
 
 if __name__ == "__main__":
-    game = MeteorGame(0)
+    game = MeteorGame(3)
     game.run()

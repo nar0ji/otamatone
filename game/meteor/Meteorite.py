@@ -5,7 +5,7 @@ import random
 class Meteorite:
     def __init__(self, difficulty):
         self.img = pygame.image.load(f"../../artwork/{difficulty}/meteorite.png").convert_alpha()
-        self.size = 75
+        self.size =150
 
         # Rotation + touche associée
         self.rotation, self.expected_key = random.choice([

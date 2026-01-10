@@ -15,6 +15,9 @@ class Poule:
     def move_down(self):
         self.y = 600-(self.size//2)
 
+    def get_rect(self):
+        return pygame.Rect(self.x, self.y, self.size, self.size)
+
     def draw(self, screen):
         scaled = pygame.transform.scale(
             self.img,

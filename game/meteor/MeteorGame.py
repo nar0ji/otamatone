@@ -17,7 +17,7 @@ class MeteorGame:
 
         # Paramètres jeu
         self.max_size = 800
-        self.speed = 400 + difficulty * 100
+        self.speed = 200 + difficulty * 150
 
         self.last_time = pygame.time.get_ticks()
 
@@ -50,7 +50,7 @@ class MeteorGame:
 
     def update(self):
         current_time = pygame.time.get_ticks()
-        delta = (current_time - self.last_time) / 1000
+        delta = (current_time - self.last_time) / 750
         self.last_time = current_time
 
         if self.meteor:
@@ -88,5 +88,5 @@ class MeteorGame:
 
 
 if __name__ == "__main__":
-    game = MeteorGame(3)
+    game = MeteorGame(4)
     game.run()

@@ -1,14 +1,12 @@
 import pygame
-import sys
-from Poule import Poule
-from Graines import Graine
+from game.poule.Poule import Poule
+from game.poule.Graines import Graine
 
 class ChickenGame:
-    def __init__(self, difficulty):
-        pygame.init()
+    def __init__(self, screen, difficulty):
 
-        self.WIDTH, self.HEIGHT = 1200, 800
-        self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
+        self.WIDTH, self.HEIGHT = screen.get_size()
+        self.screen = screen
         pygame.display.set_caption("Nourrit la poule")
 
         self.running = True
@@ -33,7 +31,6 @@ class ChickenGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                sys.exit()
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
@@ -82,8 +79,11 @@ class ChickenGame:
         if len(self.graines) == 0:
             print("Gagne")
         print("FIN DU JEU")
-        pygame.quit()
 
 
 if __name__ == "__main__":
-    ChickenGame(4).run()
+    pygame.init()
+    screen = pygame.display.set_mode((1200, 800))
+    game = ChickenGame(screen, 2)
+    game.run()
+    pygame.quit()

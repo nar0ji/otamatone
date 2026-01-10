@@ -1,14 +1,11 @@
 import pygame
-from Meteorite import Meteorite
-import sys
+from game.meteor.Meteorite import Meteorite
 
 class MeteorGame:
-    def __init__(self, difficulty):
-        pygame.init()
+    def __init__(self, screen, difficulty):
 
-        # Fenêtre
-        self.WIDTH, self.HEIGHT = 1200, 800
-        self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
+        self.WIDTH, self.HEIGHT = screen.get_size()
+        self.screen = screen
         pygame.display.set_caption("Détruit les météorites")
 
         self.clock = pygame.time.Clock()
@@ -42,7 +39,6 @@ class MeteorGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                sys.exit()
 
             if event.type == pygame.KEYDOWN:
                 if self.meteor and event.key == self.meteor.expected_key:
@@ -84,9 +80,11 @@ class MeteorGame:
 
     def end_screen(self):
         print("GAME OVER" if self.game_over else "FIN DU JEU")
-        pygame.quit()
 
 
 if __name__ == "__main__":
-    game = MeteorGame(4)
+    pygame.init()
+    screen = pygame.display.set_mode((1200, 800))
+    game = MeteorGame(screen, 2)
     game.run()
+    pygame.quit()

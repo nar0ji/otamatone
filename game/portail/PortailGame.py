@@ -1,16 +1,13 @@
 import pygame
-import sys
-from Vaiseau import Vaiseau
-from Portail import Portail
+from game.portail.Vaiseau import Vaiseau
+from game.portail.Portail import Portail
 
 class PortailGame:
-    def __init__(self, difficulty):
-        pygame.init()
-
-        # Fenêtre
-        self.WIDTH, self.HEIGHT = 800, 600
-        self.screen = pygame.display.set_mode((self.WIDTH, self.HEIGHT))
-        pygame.display.set_caption("Stabilise le portail")
+    def __init__(self, screen, difficulty):
+        
+        self.WIDTH, self.HEIGHT = screen.get_size()
+        self.screen = screen
+        pygame.display.set_caption("Traverse le portail")
 
         self.clock = pygame.time.Clock()
 
@@ -18,7 +15,7 @@ class PortailGame:
 
         # Paramètres jeu
         self.max_size = 500
-        self.speed = 500 + difficulty * 100
+        self.speed = 500 + difficulty * 700
 
         self.last_time = pygame.time.get_ticks()
 
@@ -36,7 +33,6 @@ class PortailGame:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
-                sys.exit()
 
     def update(self):
         current_time = pygame.time.get_ticks()
@@ -74,9 +70,11 @@ class PortailGame:
 
     def end_screen(self):
         print("GAME OVER" if self.game_over else "FIN DU JEU")
-        pygame.quit()
 
 
 if __name__ == "__main__":
-    game = PortailGame(2)
+    pygame.init()
+    screen = pygame.display.set_mode((1200, 800))
+    game = PortailGame(screen, 0)
     game.run()
+    pygame.quit()

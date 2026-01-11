@@ -1,9 +1,9 @@
 import pygame
 
 class Perso:
-    def __init__(self, difficulty, width, height, platform_tilt=0):
-        self.img = None
-        self.size = 20
+    def __init__(self, difficulty, img, width, height, platform_tilt=0):
+        self.img = pygame.image.load(img).convert_alpha()
+        self.size = 60
         self.x = width // 2
         self.y = height // 2
         self.vel_x = 0
@@ -14,12 +14,12 @@ class Perso:
 
 
     def draw(self, screen):
-        pygame.draw.circle(
-            screen,
-            (0, 255, 0),
-            (int(self.x), int(self.y)),
-            self.size
+        scaled = pygame.transform.scale(
+        self.img,
+        (int(self.size * 2), int(self.size * 2))
         )
+    
+        screen.blit(scaled, (self.x - self.size, self.y - self.size))
 
     def update(self, dt, platform):
         half_w = platform.platform_width // 2

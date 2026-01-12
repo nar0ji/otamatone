@@ -5,7 +5,7 @@ import random
 class Ordi:
     def __init__(self, difficulty, width, height, x, y):
         self.img = pygame.image.load(f"../../artwork/{difficulty}/meteorite.png").convert_alpha()
-        self.size = 100
+        self.size = 50+ difficulty * 10
         self.width = width
         self.height = height
         self.x = x
@@ -43,7 +43,7 @@ class Ordi:
 
 
 class OrdiManager:
-    def __init__(self, difficulty, screen_width, screen_height):
+    def __init__(self, difficulty, screen_width, screen_height, player):
         self.screen_width = screen_width
         self.screen_height = screen_height
         self.ordis = []
@@ -53,12 +53,20 @@ class OrdiManager:
 
         self.difficulty = difficulty
 
-        self.nb = min(3, difficulty + 1)
+        self.nb = 3
+        player_rect = player.get_rect()
 
         for i in range(self.nb):
+            x = random.randint(0, self.screen_width)
+            y = random.randint(0, self.screen_height)
+            rect = pygame.Rect(x, y, 50 + difficulty * 10, 50 + difficulty * 10)
+            while player_rect.colliderect(rect):
+                x = random.randint(0, self.screen_width)
+                y = random.randint(0, self.screen_height)
+                rect = pygame.Rect(x, y, 50 + difficulty * 10, 50 + difficulty * 10)
+
             self.ordis.append(
-                Ordi(self.difficulty, self.screen_width, self.screen_height, random.randint(0, self.screen_width),
-                     random.randint(0, self.screen_height)))
+                Ordi(self.difficulty, self.screen_width, self.screen_height, x, y))
 
     def update(self, delta):
         self.timer += delta

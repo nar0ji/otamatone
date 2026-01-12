@@ -24,7 +24,7 @@ class VaisseauGame:
         self.game_duration = 5000
 
         self.vaisseau = Vaisseau(difficulty, self.WIDTH, self.HEIGHT)
-        self.ordiManager = OrdiManager(difficulty, self.WIDTH, self.HEIGHT)
+        self.ordiManager = OrdiManager(difficulty, self.WIDTH, self.HEIGHT, self.vaisseau)
 
         self.running = True
         self.game_over = False

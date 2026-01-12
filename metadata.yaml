@@ -14,7 +14,7 @@ members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
     lastname: "Delay"     # Nom
     nickname: "Poulette"          # Pseudo
     group: "INF_S5_1A"        # Groupe de TP (Ex : INF_S2_3A)
-    bestgame: "Pokémone"   # Jeu préféré de tous les temps
+    bestgame: "Pokémon"   # Jeu préféré de tous les temps
     momentgame: "Pikmin"         # Jeu préféré du moment
     ostgame: "Hoyo-mix - White Night" # Bande son / musique de jeu vidéo préférée
     character: "Xiao (Genshin Impact)"    # Personnage de jeu vidéo préféré

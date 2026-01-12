@@ -6,6 +6,7 @@ from game.meteor.MeteorGame import MeteorGame
 from game.poule.ChickenGame import ChickenGame
 from game.equilibre.EquilibreGame import EquilibreGame
 from game.protection.ProtectionGame import ProtectionGame
+from game.rituel.RituelGame import RituelGame
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
@@ -14,7 +15,7 @@ class GameLauncher:
         self.running = True
 
         # Liste de tous les mini-jeux disponibles
-        self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, ProtectionGame]
+        self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, ProtectionGame, RituelGame]
 
     def run(self):
         # Choisir mini-jeux aléatoires sans répétition

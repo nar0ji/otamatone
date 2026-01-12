@@ -1,8 +1,8 @@
 import pygame
 import sys
-from game.protection.Perso import Perso
-from game.protection.Bouclier import Bouclier
-from game.protection.Laser import LaserManager
+from Perso import Perso
+from Bouclier import Bouclier
+from Laser import LaserManager
 
 class ProtectionGame:
     def __init__(self, screen, difficulty):
@@ -26,8 +26,8 @@ class ProtectionGame:
         self.running = True
         self.game_over = False
 
-        self.cosmos = Perso(self.WIDTH // 2 + 200, self.HEIGHT // 2 + 150, pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha())
-        self.pluto = Perso(self.WIDTH // 2 - 350, self.HEIGHT // 2 + 150, pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha())
+        self.cosmos = Perso(self.WIDTH // 2 + 200, self.HEIGHT // 2+ 150, pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha())
+        self.pluto = Perso(self.WIDTH // 2 - 350, self.HEIGHT // 2 + 150, pygame.image.load(f"artwork/{difficulty}/pluto.png").convert_alpha())
         self.bouclierC = Bouclier(self.cosmos.x +70, self.cosmos.y+70)
         self.bouclierP = Bouclier(self.pluto.x+70, self.pluto.y+70)
         self.laser_manager = LaserManager(difficulty, self.WIDTH)

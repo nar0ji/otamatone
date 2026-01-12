@@ -17,7 +17,6 @@ class ProtectionGame:
 
         # Paramètres jeu
         self.max_size = 500
-        self.speed = 500 + difficulty * 100
 
         self.last_time = pygame.time.get_ticks()
 
@@ -60,10 +59,10 @@ class ProtectionGame:
         self.laser_manager.update(delta)
         self.laser_manager.check_collision_Bouclier(self.bouclierC)
         self.laser_manager.check_collision_Bouclier(self.bouclierP)
-        self.laser_manager.check_collision_Perso(self.cosmos)
-        self.laser_manager.check_collision_Perso(self.pluto)
+        cosmoMort = self.laser_manager.check_collision_Perso(self.cosmos)
+        plutoMort = self.laser_manager.check_collision_Perso(self.pluto)
 
-        if self.cosmos.life <= 0 or self.pluto.life <= 0:
+        if cosmoMort or plutoMort:
             self.game_over = True
             self.running = False
 
@@ -98,6 +97,6 @@ class ProtectionGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = ProtectionGame(screen, 0)
+    game = ProtectionGame(screen, 5)
     game.run()
     pygame.quit()

@@ -7,7 +7,7 @@ class Laser:
         self.size = 20
         self.x = x
         self.y = y
-        self.speed = 400 + 150* difficulty
+        self.speed = 400 + (difficulty * 30)
 
     def get_rect(self):
         return pygame.Rect(self.x, self.y, self.size // 2, self.size)
@@ -54,7 +54,8 @@ class LaserManager:
         for laser in self.lasers[:]:
             if perso_rect.colliderect(laser.get_rect()):
                 self.lasers.remove(laser)
-                perso.life -= 1
+                return True
+        return False
 
     def check_collision_Bouclier(self, bouclier):
         bouclier_rect = bouclier.get_rect()

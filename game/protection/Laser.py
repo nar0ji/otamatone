@@ -27,7 +27,7 @@ class LaserManager:
         self.screen_width = screen_width
         self.lasers = []
 
-        self.spawn_delay = 0.5 - (difficulty * 0.05)  # secondes
+        self.spawn_delay = 0.5 - (difficulty * 0.03)  # secondes
         self.timer = 0
 
         self.difficulty = difficulty

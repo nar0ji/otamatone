@@ -4,8 +4,8 @@
 # - LES CHAMPS OBLIGATOIRES SONT INDIQUÉS PAR [!]
 # - NE SUPPRIMEZ PAS LES CHAMPS VIDES laissez par exemple,    abstract: "" 
 # ----------------------------------
-title: "Titre provisoire"  # Le titre tel qu'il apparaîtra lors de la présentation
-abstract: "..." # Résumé de votre jeu
+title: "OTAMATONE"  # Le titre tel qu'il apparaîtra lors de la présentation
+abstract: "Cosmos et Pluto doivent sauver les aliens..." # Résumé de votre jeu
 team:  "Poupoule et Poulette"  # Le nom de votre équipe tel qu'il apparaîtra à la présentation
 motto: "Cot cot cot" # Le slogan de votre équipe
 members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
@@ -31,5 +31,5 @@ engine: "??" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Uni
 credits:
   - audio: "self production"                          # Audio
   - graphics: "self production"                       # Graphismes
-  - thanks: "..." # Remerciements
-message: "?" # Information ou message à ajouter, et qui ne correspondait à aucun item de ce template
+  - thanks: "TheRealSullyG on Youtube" # Remerciements
+message: "" # Information ou message à ajouter, et qui ne correspondait à aucun item de ce template

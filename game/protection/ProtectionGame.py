@@ -41,7 +41,7 @@ class ProtectionGame:
 
     def update(self):
         current_time = pygame.time.get_ticks()
-        delta = (current_time - self.last_time) / 1000
+        delta = (current_time - self.last_time) / 700
         self.last_time = current_time
 
         keys = pygame.key.get_pressed()

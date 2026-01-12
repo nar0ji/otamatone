@@ -5,9 +5,9 @@ class Laser:
     def __init__(self, x, y, difficulty):
         self.img = None
         self.size = 20
-        self.x = x
-        self.y = y
-        self.speed = 400 + (difficulty * 30)
+        self.x = x 
+        self.y = y - (difficulty * 100)
+        self.speed = 400 + (difficulty * 50)
 
     def get_rect(self):
         return pygame.Rect(self.x, self.y, self.size // 2, self.size)

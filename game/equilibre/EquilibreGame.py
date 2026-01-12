@@ -1,8 +1,8 @@
 import pygame
 import sys
 import random
-from game.equilibre.Perso import Perso
-from game.equilibre.Platforme import Platforme
+from Perso import Perso
+from Platforme import Platforme
 
 class EquilibreGame:
     def __init__(self, screen, difficulty):
@@ -24,8 +24,7 @@ class EquilibreGame:
         self.start_time = pygame.time.get_ticks()
         self.game_duration = 5000
 
-        #imgPerso = random.choice([f"artwork/{difficulty}/cosmos.png", f"artwork/{difficulty}/pluto.png"])
-        imgPerso = f"artwork/{difficulty}/cosmos.png"
+        imgPerso = random.choice([f"artwork/{difficulty}/cosmosboule.png", f"artwork/{difficulty}/plutoboule.png"])
 
         self.platforme = Platforme(difficulty, self.WIDTH, self.HEIGHT)
         self.perso = Perso(difficulty, imgPerso, self.platforme.width, self.platforme.height, self.platforme.tilt)
@@ -80,6 +79,6 @@ class EquilibreGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = EquilibreGame(screen, 3)
+    game = EquilibreGame(screen, 4)
     game.run()
     pygame.quit()

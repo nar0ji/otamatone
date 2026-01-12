@@ -59,6 +59,6 @@ class PizzaManager:
     def reached_end(self):
         """Retourne True si un point atteint l'extrémité droite"""
         for pizza in self.pizzas:
-            if pizza.y - pizza.size//2 >= self.screen_height:
+            if pizza.y >= self.screen_height:
                 return True
         return False

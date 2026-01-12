@@ -3,8 +3,8 @@ import pygame
 class Perso:
     def __init__(self, x, y, img=None):
         self.img = img
-        self.sizew = 75
-        self.sizeh = 150
+        self.sizew = 70
+        self.sizeh = 130
         self.x = x
         self.y = y
 

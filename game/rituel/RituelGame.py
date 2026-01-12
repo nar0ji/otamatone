@@ -15,18 +15,18 @@ class RituelGame:
 
         # Paramètres jeu
         self.max_size = 500
-        self.speed = 500 + difficulty * 100
 
-        self.last_time = pygame.time.get_ticks()
-
+        self.phase = "OBSERVATION" 
+        self.observation_duration = 3000 + ((difficulty + 1) // 2 * 1000)
         self.start_time = pygame.time.get_ticks()
+        self.last_time = pygame.time.get_ticks()
         self.game_duration = 5000
 
         self.running = True
         self.game_over = False
 
         self.chaine = []
-        for _ in range(10 + difficulty):
+        for _ in range(6 + (difficulty + 1) // 2):
             self.chaine.append(Move(difficulty))
 
     def handle_events(self):
@@ -35,7 +35,7 @@ class RituelGame:
                 pygame.quit()
                 sys.exit()
 
-            if event.type == pygame.KEYDOWN and self.chaine:
+            if self.phase == "ACTION" and event.type == pygame.KEYDOWN and self.chaine:
                 expected_key = self.chaine[0].expected_key
                 if event.key == expected_key:
                     self.chaine.pop(0)
@@ -46,22 +46,28 @@ class RituelGame:
                     self.game_over = True
 
     def update(self):
+
         current_time = pygame.time.get_ticks()
         delta = (current_time - self.last_time) / 1000
         self.last_time = current_time
 
-        if current_time - self.start_time >= self.game_duration:
-            self.running = False
-            self.game_over = True
+        if self.phase == "OBSERVATION":
+            if current_time - self.start_time >= self.observation_duration:
+                self.phase = "ACTION"
+                self.start_time = pygame.time.get_ticks()
+
+        if self.phase == "ACTION":
+            if current_time - self.start_time >= self.game_duration:
+                self.running = False
+                self.game_over = True
 
     def draw(self):
         self.screen.fill((0, 0, 0))
 
         if self.chaine:
-            padding = 10  # espace entre les moves
+            padding = 10  
             move_sizes = [move.size for move in self.chaine]
             
-            # Découper la chaîne en lignes pour ne pas dépasser la largeur de l'écran
             lines = []
             current_line = []
             current_width = 0
@@ -90,8 +96,13 @@ class RituelGame:
 
                 x = start_x
                 for move in line:
-                    move.draw(self.screen, (x + move.size // 2, y + move.size // 2))
-                    x += move.size + padding
+                    if self.phase == "OBSERVATION":
+                        move.draw(self.screen, (x + move.size // 2, y + move.size // 2))
+                        x += move.size + padding
+                    elif self.phase == "ACTION":
+                        rect_cache = pygame.Rect(x, y, move.size, move.size)
+                        pygame.draw.rect(self.screen, (255, 255, 255), rect_cache, 2)
+                        x += move.size + padding
 
         pygame.display.flip()
 

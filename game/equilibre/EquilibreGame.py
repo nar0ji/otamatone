@@ -11,6 +11,8 @@ class EquilibreGame:
         self.screen = screen
         pygame.display.set_caption("Equilibre au dessus de la lave")
 
+        self.background = pygame.image.load(f"artwork/{difficulty}/fondvolcan.png").convert()
+
         self.clock = pygame.time.Clock()
 
         self.difficulty = difficulty
@@ -55,7 +57,9 @@ class EquilibreGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+        screen.blit(background, (0,0))
+
         self.perso.draw(self.screen)
 
         self.platforme.draw(self.screen)

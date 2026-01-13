@@ -30,31 +30,32 @@ class GameLauncher:
     def run(self):
         difficulty = 0
         nbGames = 0
-        games_to_play = random.sample(self.all_games, 5)
+        while self.joueur.get_lives() > 0 and self.running:
+            games_to_play = random.sample(self.all_games, 5)
 
-        for game_class in games_to_play:
-            if not self.running:
-                break
-            mini_game = game_class(self.screen, difficulty)
-            mini_game.run()
+            for game_class in games_to_play:
+                if not self.running:
+                    break
+                mini_game = game_class(self.screen, difficulty)
+                mini_game.run()
 
-            if mini_game.game_over:
-                self.joueur.lose_life()
-                if self.joueur.get_lives() == 0:
-                    self.game_over(difficulty)
-                self.status(0, True, difficulty)
-            else:
-                points_earned = 100 + (difficulty * 100)
-                self.joueur.add_score(points_earned)
-                self.status(points_earned, False, difficulty)
+                if mini_game.game_over:
+                    self.joueur.lose_life()
+                    if self.joueur.get_lives() == 0:
+                        self.game_over(difficulty)
+                    self.status(0, True, difficulty)
+                else:
+                    points_earned = 100 + (difficulty * 100)
+                    self.joueur.add_score(points_earned)
+                    self.status(points_earned, False, difficulty)
 
-            nbGames += 1
-            if difficulty < 4 and nbGames % 5 == 0:
-                difficulty += 1
+                nbGames += 1
+                if difficulty < 4 and nbGames % 5 == 0:
+                    difficulty += 1
 
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    self.running = False
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        self.running = False
 
         pygame.quit()
         sys.exit()

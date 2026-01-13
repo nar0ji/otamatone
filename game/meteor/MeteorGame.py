@@ -65,7 +65,7 @@ class MeteorGame:
         self.screen.blit(background, (0, 0))
 
         intv = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/intvaisseau.png"), (self.WIDTH, self.HEIGHT))
-        screen.blit(intv, (0, 0))
+        self.screen.blit(intv, (0, 0))
 
         if self.meteor:
             self.meteor.draw(

@@ -10,6 +10,7 @@ from game.rituel.RituelGame import RituelGame
 from game.nettoyer.NettoyerGame import NettoyerGame
 from game.saute.SauteGame import SauteGame
 from game.pizza.PizzaGame import PizzaGame
+from game.Joueur import Joueur
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
@@ -19,20 +20,39 @@ class GameLauncher:
         self.titlefont = pygame.font.Font(None, 150)
         self.font = pygame.font.Font(None, 50)
 
+        self.joueur = Joueur("Anonymous")
+
         # Liste de tous les mini-jeux disponibles
         self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, 
                           ProtectionGame, RituelGame, NettoyerGame, SauteGame,
                           PizzaGame]
 
     def run(self):
-        games_to_play = random.sample(self.all_games, 5)
         difficulty = 0
+        nbGames = 0
+        games_to_play = random.sample(self.all_games, 5)
 
         for game_class in games_to_play:
             if not self.running:
                 break
             mini_game = game_class(self.screen, difficulty)
             mini_game.run()
+
+            if mini_game.game_over:
+                self.joueur.lose_life()
+                if self.joueur.get_lives() == 0:
+                    # Ecran Game over
+                    print("Game Over")
+                    self.running = False
+                self.status(0, True, difficulty)
+            else:
+                points_earned = 100 + (difficulty * 100)
+                self.joueur.add_score(points_earned)
+                self.status(points_earned, False, difficulty)
+
+            nbGames += 1
+            if difficulty < 4 and nbGames % 5 == 0:
+                difficulty += 1
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -135,6 +155,77 @@ class GameLauncher:
             self.screen.blit(cosmos_rotated, cosmos_rect)
             
             pygame.display.flip()
+
+    def status(self, score, game_over=False, difficulty=0):
+        pygame.display.set_caption("Informations")
+        #imgs
+        liveFull = pygame.image.load(f"artwork/life/pleine.png").convert_alpha()
+        liveEmpty = pygame.image.load(f"artwork/life/vide.png").convert_alpha()
+
+        life_size = 80
+        liveFull = pygame.transform.smoothscale(liveFull, (life_size, life_size))
+        liveEmpty = pygame.transform.smoothscale(liveEmpty, (life_size, life_size))
+
+        if game_over:
+            cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmossad.png").convert_alpha()
+            pluto_img = pygame.image.load(f"artwork/{difficulty}/plutosad.png").convert_alpha()
+        else:
+            cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmoshappy.png").convert_alpha()
+            pluto_img = pygame.image.load(f"artwork/{difficulty}/plutohappy.png").convert_alpha()
+
+
+        self.screen.fill((30, 30, 30))
+
+        character_size = 200
+        cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
+        pluto_img = pygame.transform.smoothscale(pluto_img, (character_size, character_size))
+
+        total_width = life_size * 3 + 20 * 2 
+        start_x = self.screen.get_width() // 2 - total_width // 2 + 110
+        y_pos = self.screen.get_height() // 2 - life_size // 2 + 90
+
+        cosmos_pos = (self.screen.get_width() // 2 + 300 , self.screen.get_height() // 2 - character_size // 2 + 200)
+        pluto_pos = (self.screen.get_width() // 2 - 500, self.screen.get_height() // 2 - character_size // 2 + 200)
+
+
+        life_images = []
+        for i in range(3):
+            if i < self.joueur.get_lives():
+                life_images.append(liveFull)
+            else:
+                life_images.append(liveEmpty)
+
+        start_time = pygame.time.get_ticks()
+        status_duration = 2000
+        status_running = True
+        
+        while status_running:
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+
+            #texts
+            score_text = self.titlefont.render(f"Score : {self.joueur.get_score()}", True, (255, 255, 255))
+            life_text = self.font.render(f"Vies restantes :", True, (255, 255, 255))
+            scoreAdd_text = self.titlefont.render(f"+ {score}", True, (255, 200, 100))
+            self.screen.blit(score_text, ((self.screen.get_width() // 2 - score_text.get_width() // 2), (self.screen.get_height() // 2 - score_text.get_height() // 2) - 180))
+            self.screen.blit(life_text, ((self.screen.get_width() // 2 - life_text.get_width() // 2) - 180, (self.screen.get_height() // 2 - life_text.get_height() // 2)+ 100))
+            self.screen.blit(scoreAdd_text,((self.screen.get_width() // 2 - score_text.get_width() // 2)+380,(self.screen.get_height() // 2 - score_text.get_height() // 2) - 80))
+            for i, img in enumerate(life_images):
+                x = start_x + i * (life_size + 20)  
+                self.screen.blit(img, (x, y_pos))
+            self.screen.blit(cosmos_img, cosmos_pos)
+            self.screen.blit(pluto_img, pluto_pos)
+
+            
+            current_time = pygame.time.get_ticks()
+            if current_time - start_time >= status_duration:
+                status_running = False
+            
+
+            pygame.display.flip()
+       
 
 
 if __name__ == "__main__":

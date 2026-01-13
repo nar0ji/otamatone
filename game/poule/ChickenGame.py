@@ -22,6 +22,8 @@ class ChickenGame:
         self.last_time = pygame.time.get_ticks()
         self.start_time = pygame.time.get_ticks()
 
+        self.game_over = False
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -48,6 +50,7 @@ class ChickenGame:
 
         if self.point_manager.reached_end():
             self.running = False
+            self.game_over = True
 
     def draw(self):
         self.screen.fill((30, 30, 30))

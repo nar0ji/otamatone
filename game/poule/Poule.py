@@ -1,10 +1,9 @@
 import pygame
-import random
 
 
 class Poule:
     def __init__(self, difficulty):
-        self.img = pygame.image.load(f"../../artwork/{difficulty}/meteorite.png").convert_alpha()
+        self.img = pygame.image.load(f"artwork/{difficulty}/meteorite.png").convert_alpha()
         self.size = 350
         self.x = 900
         self.y = 200-(self.size//2)

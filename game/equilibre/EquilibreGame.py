@@ -1,8 +1,8 @@
 import pygame
 import sys
 import random
-from Perso import Perso
-from Platforme import Platforme
+from game.equilibre.Perso import Perso
+from game.equilibre.Platforme import Platforme
 
 class EquilibreGame:
     def __init__(self, screen, difficulty):
@@ -58,7 +58,7 @@ class EquilibreGame:
 
     def draw(self):
         background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
-        screen.blit(background, (0,0))
+        self.screen.blit(background, (0,0))
 
         self.perso.draw(self.screen)
 

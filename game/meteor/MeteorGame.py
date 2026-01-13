@@ -1,5 +1,5 @@
 import pygame
-from Meteorite import Meteorite
+from game.meteor.Meteorite import Meteorite
 
 class MeteorGame:
     def __init__(self, screen, difficulty):
@@ -62,7 +62,7 @@ class MeteorGame:
 
     def draw(self):
         background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
-        screen.blit(background, (0, 0))
+        self.screen.blit(background, (0, 0))
 
         intv = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/intvaisseau.png"), (self.WIDTH, self.HEIGHT))
         screen.blit(intv, (0, 0))

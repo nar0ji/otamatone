@@ -21,6 +21,8 @@ class SauteGame:
         self.last_time = pygame.time.get_ticks()
         self.start_time = pygame.time.get_ticks()
 
+        self.game_over = False
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -43,7 +45,6 @@ class SauteGame:
             if perso_rect.colliderect(wii.get_rect()):
                 self.game_over = True
                 self.running = False
-                print('GAME OVER')
 
         if pygame.time.get_ticks() - self.start_time >= 5000:
             self.running = False

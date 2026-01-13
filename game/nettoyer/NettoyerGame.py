@@ -1,6 +1,6 @@
 import pygame
-from Lapin import Lapin
-from Eponge import Eponge
+from game.nettoyer.Lapin import Lapin
+from game.nettoyer.Eponge import Eponge
 
 class NettoyerGame:
     def __init__(self, screen, difficulty):
@@ -58,7 +58,7 @@ class NettoyerGame:
 
     def draw(self):
         background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/extvaisseau.png"), (self.WIDTH, self.HEIGHT))
-        screen.blit(background, (0, 0))
+        self.screen.blit(background, (0, 0))
         self.eponge.draw(self.screen)
         for lapin in self.lapins:
             lapin.draw(self.screen)

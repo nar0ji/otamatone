@@ -4,8 +4,9 @@ import random
 
 class Eponge:
     def __init__(self, difficulty, width, height):
-        self.img = None
-        self.size = 75
+        self.img = pygame.image.load(f"artwork/{difficulty}/eponge.png")
+        self.sizey = 100
+        self.sizex = 125
         self.width = width
         self.height = height
 
@@ -14,45 +15,42 @@ class Eponge:
         self.move_delay = max(0.4, 1.2 - difficulty * 0.2)
         self.move_timer = 0.0
         
-        self.center = self.center_inside_screen()
+        self.x = width // 2
+        self.y = height // 2
 
     def center_inside_screen(self):
         x = self.width // 2
         y = self.height // 2
         return (x, y)
-    
+
     def get_rect(self):
-        return pygame.Rect(self.center.x - self.size // 2, self.center.y - self.size // 2, self.size, self.size)
-    
+        return pygame.Rect(self.x, self.y, self.sizex, self.sizey)
+
     def draw(self, screen):
-        pygame.draw.circle(
-            screen,
-            (255, 255, 0),
-            self.center,
-            self.size
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.sizex), int(self.sizey))
         )
+        screen.blit(scaled, (self.x, self.y))
+
+    def movex(self, dir):
+        self.x += dir
+        self.x = max(0, min(self.x, self.width - self.sizey))
+
+    def movey(self, dir):
+        self.y += dir
+        self.y = max(0, min(self.y, self.height - self.sizex))
 
     def update(self, dt):
         keys = pygame.key.get_pressed()
 
-        direction = pygame.Vector2(0, 0)
-
         if keys[pygame.K_LEFT]:
-            direction.x -= 1
+            self.movex(-30)
         if keys[pygame.K_RIGHT]:
-            direction.x += 1
+            self.movex(30)
         if keys[pygame.K_UP]:
-            direction.y -= 1
+            self.movey(-30)
         if keys[pygame.K_DOWN]:
-            direction.y += 1
-
-        if direction.length() > 0:
-            direction = direction.normalize()
-
-        self.center += direction * self.speed * dt
-
-        radius = self.size // 2
-        self.center.x = max(radius, min(self.width - radius, self.center.x))
-        self.center.y = max(radius, min(self.height - radius, self.center.y))
+            self.movey(30)
 
     

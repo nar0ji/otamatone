@@ -4,30 +4,23 @@ import random
 
 class Lapin:
     def __init__(self, difficulty, width, height):
-        self.img = None
-        self.size = 50
+        self.img = pygame.image.load(f"artwork/{difficulty}/tache.png")
+        self.size = 75
         self.width = width
         self.height = height
         
-        self.center = self.random_center_inside_screen()
-
-    def random_center_inside_screen(self):
-        radius = self.size // 2
-        margin = 50
-        x = random.randint(radius + margin, self.width - radius - margin)
-        y = random.randint(radius + margin, self.height - radius - margin)
-        return (x, y)
+        self.x = random.randint(0, width-self.size)
+        self.y = random.randint(0, height-self.size)
 
     def draw(self, screen):
-        pygame.draw.circle(
-            screen,
-            (100, 100, 100),
-            self.center,
-            self.size 
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.size), int(self.size))
         )
+        screen.blit(scaled, (self.x, self.y))
 
     def get_rect(self):
-        return pygame.Rect(self.center[0] - self.size // 2, self.center[1] - self.size // 2, self.size, self.size)
+        return pygame.Rect(self.x, self.y, self.size, self.size)
 
     def update(self):
         pass

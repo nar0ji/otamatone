@@ -51,9 +51,9 @@ class NettoyerGame:
 
         if not self.lapins:
             self.running = False
-            self.game_over = False
 
         if current_time - self.start_time >= self.game_duration:
+            self.game_over = True
             self.running = False
 
     def draw(self):

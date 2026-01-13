@@ -10,7 +10,7 @@ class Vaiseau:
         self.height = height
         
         self.center = self.center_inside_screen()
-        self.speed = 300 * (1 + difficulty * 0.2)
+        self.speed = 700 * (1 + difficulty * 0.3)
     
     def center_inside_screen(self):
         x = self.width // 2

@@ -10,7 +10,7 @@ class Eponge:
         self.width = width
         self.height = height
 
-        self.speed = 300 * (1 + difficulty * 0.3)
+        self.speed = 300 * (difficulty * 0.2)
         
         self.move_delay = max(0.4, 1.2 - difficulty * 0.2)
         self.move_timer = 0.0

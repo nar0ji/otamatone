@@ -1,5 +1,5 @@
 import pygame
-from game.meteor.Meteorite import Meteorite
+from Meteorite import Meteorite
 
 class MeteorGame:
     def __init__(self, screen, difficulty):
@@ -8,12 +8,14 @@ class MeteorGame:
         self.screen = screen
         pygame.display.set_caption("Détruit les météorites")
 
+        self.background = pygame.image.load(f"artwork/{difficulty}/fondetoile.png").convert()
+
         self.clock = pygame.time.Clock()
 
         self.difficulty = difficulty
 
         # Paramètres jeu
-        self.max_size = 800
+        self.max_size = 500
         self.speed = 200 + difficulty * 100
 
         self.last_time = pygame.time.get_ticks()
@@ -46,7 +48,7 @@ class MeteorGame:
 
     def update(self):
         current_time = pygame.time.get_ticks()
-        delta = (current_time - self.last_time) / 500
+        delta = (current_time - self.last_time) / 1000
         self.last_time = current_time
 
         if self.meteor:
@@ -59,7 +61,11 @@ class MeteorGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+        screen.blit(background, (0, 0))
+
+        intv = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/intvaisseau.png"), (self.WIDTH, self.HEIGHT))
+        screen.blit(intv, (0, 0))
 
         if self.meteor:
             self.meteor.draw(
@@ -85,6 +91,6 @@ class MeteorGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 800))
-    game = MeteorGame(screen, 2)
+    game = MeteorGame(screen, 4)
     game.run()
     pygame.quit()

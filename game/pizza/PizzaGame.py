@@ -1,7 +1,7 @@
 import pygame
 import sys
-from Kirby import Kirby
-from Pizza import PizzaManager
+from game.pizza.Kirby import Kirby
+from game.pizza.Pizza import PizzaManager
 
 class PizzaGame:
     def __init__(self, screen, difficulty):

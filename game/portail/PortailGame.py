@@ -45,12 +45,11 @@ class PortailGame:
         # collision check
         distance = self.vaiseau.center.distance_to(self.portail.center)
         if distance <= (self.vaiseau.size / 2 + self.portail.size / 2):
-            print("PORTAIL TOUCHÉ ! GAGNÉ")
             self.running = False
-            self.game_over = False
 
         if current_time - self.start_time >= self.game_duration:
             self.running = False
+            self.game_over = True
 
     def draw(self):
         self.screen.fill((0, 0, 0))

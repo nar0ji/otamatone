@@ -41,9 +41,7 @@ class GameLauncher:
             if mini_game.game_over:
                 self.joueur.lose_life()
                 if self.joueur.get_lives() == 0:
-                    # Ecran Game over
-                    print("Game Over")
-                    self.running = False
+                    self.game_over(difficulty)
                 self.status(0, True, difficulty)
             else:
                 points_earned = 100 + (difficulty * 100)
@@ -203,7 +201,7 @@ class GameLauncher:
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    self.running = False
+                    status_running = False
 
             #texts
             score_text = self.titlefont.render(f"Score : {self.joueur.get_score()}", True, (255, 255, 255))
@@ -222,6 +220,48 @@ class GameLauncher:
             current_time = pygame.time.get_ticks()
             if current_time - start_time >= status_duration:
                 status_running = False
+            
+
+            pygame.display.flip()
+
+    def game_over(self, difficulty):
+        pygame.display.set_caption("Game Over")
+        
+        cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmossad.png").convert_alpha()
+        pluto_img = pygame.image.load(f"artwork/{difficulty}/plutosad.png").convert_alpha()
+
+        self.screen.fill((30, 30, 30))
+
+        character_size = 200
+        cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
+        pluto_img = pygame.transform.smoothscale(pluto_img, (character_size, character_size))
+
+        cosmos_pos = (self.screen.get_width() // 2 + 300 , self.screen.get_height() // 2 - character_size // 2 + 200)
+        pluto_pos = (self.screen.get_width() // 2 - 500, self.screen.get_height() // 2 - character_size // 2 + 200)
+
+        start_time = pygame.time.get_ticks()
+        status_duration = 3000
+        over_running = True
+        
+        while over_running:
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    over_running = False
+
+            #texts
+            over_text = self.titlefont.render(f"GAME OVER", True, (255, 255, 255))
+            score_text = self.titlefont.render(f"Score : {self.joueur.get_score()}", True, (255, 255, 255))
+            self.screen.blit(over_text, ((self.screen.get_width() // 2 - over_text.get_width() // 2), (self.screen.get_height() // 2 - over_text.get_height() // 2) - 180))
+            self.screen.blit(score_text, ((self.screen.get_width() // 2 - score_text.get_width() // 2), (self.screen.get_height() // 2 - score_text.get_height() // 2) + 80))
+            self.screen.blit(cosmos_img, cosmos_pos)
+            self.screen.blit(pluto_img, pluto_pos)
+
+            
+            current_time = pygame.time.get_ticks()
+            if current_time - start_time >= status_duration:
+                over_running = False
+                self.acceuil()
             
 
             pygame.display.flip()

@@ -1,6 +1,6 @@
 import pygame
-from VaisseauPlayer import Vaisseau
-from VaisseauOrdi import OrdiManager
+from game.vaisseau.VaisseauPlayer import Vaisseau
+from game.vaisseau.VaisseauOrdi import OrdiManager
 
 
 class VaisseauGame:

@@ -5,7 +5,7 @@ import random
 class Kirby:
     def __init__(self, difficulty, width, height):
         self.width = width
-        self.img = random.choice([pygame.image.load(f"../../artwork/{difficulty}/cosmos.png").convert_alpha(), pygame.image.load(f"../../artwork/{difficulty}/pluto.png").convert_alpha()])
+        self.img = random.choice([pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha(), pygame.image.load(f"artwork/{difficulty}/pluto.png").convert_alpha()])
         self.sizew = 175
         self.sizeh = 275
         self.x = width // 2

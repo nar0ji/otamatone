@@ -1,8 +1,8 @@
 import pygame
 import sys
-from Perso import Perso
-from Bouclier import Bouclier
-from Laser import LaserManager
+from game.protection.Perso import Perso
+from game.protection.Bouclier import Bouclier
+from game.protection.Laser import LaserManager
 
 class ProtectionGame:
     def __init__(self, screen, difficulty):

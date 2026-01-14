@@ -63,3 +63,5 @@ class LaserManager:
         for laser in self.lasers[:]:
             if bouclier_rect.colliderect(laser.get_rect()) and bouclier.active == True:
                 self.lasers.remove(laser)
+                return True
+        return False

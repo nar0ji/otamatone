@@ -32,6 +32,9 @@ class ProtectionGame:
         self.bouclierP = Bouclier(self.pluto.x-10, self.pluto.y-50, f"artwork/{difficulty}/bouclierp.png")
         self.laser_manager = LaserManager(difficulty, self.WIDTH)
 
+        self.soundB = pygame.mixer.Sound("artwork/bruit/Shoum.wav")
+        self.soundA = pygame.mixer.Sound("artwork/bruit/Aie.wav")
+
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -57,12 +60,17 @@ class ProtectionGame:
             self.bouclierP.active = True
 
         self.laser_manager.update(delta)
-        self.laser_manager.check_collision_Bouclier(self.bouclierC)
-        self.laser_manager.check_collision_Bouclier(self.bouclierP)
+        son1 = self.laser_manager.check_collision_Bouclier(self.bouclierC)
+        son2 = self.laser_manager.check_collision_Bouclier(self.bouclierP)
+        
+        if son1 or son2 :
+            self.soundB.play()
+
         cosmoMort = self.laser_manager.check_collision_Perso(self.cosmos)
         plutoMort = self.laser_manager.check_collision_Perso(self.pluto)
 
         if cosmoMort or plutoMort:
+            self.soundA.play()
             self.game_over = True
             self.running = False
 

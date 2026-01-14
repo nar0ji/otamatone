@@ -6,9 +6,10 @@ class Perso:
     def __init__(self, difficulty, width, height):
         self.width = width
         self.img = random.choice([pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha(),pygame.image.load(f"artwork/{difficulty}/pluto.png").convert_alpha()])
-        self.size = 150
+        self.sizew = 130
+        self.sizeh = 200
         self.x = 70  
-        self.floor_y = height - self.size - 10
+        self.floor_y = height - self.sizeh - 10
         self.y = self.floor_y
         
         self.vel_y = 0
@@ -19,12 +20,12 @@ class Perso:
     def draw(self, screen):
         scaled = pygame.transform.scale(
             self.img,
-            (int(self.size), int(self.size))
+            (int(self.sizew), int(self.sizeh))
         )
         screen.blit(scaled, (self.x, self.y))
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.size, self.size)
+        return pygame.Rect(self.x, self.y, self.sizew, self.sizeh)
     
     def jump(self):
         if not self.is_jumping:

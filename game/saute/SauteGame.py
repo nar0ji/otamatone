@@ -1,6 +1,6 @@
 import pygame
-from game.saute.Perso import Perso
-from game.saute.Wii import WiiManager
+from Perso import Perso
+from Wii import WiiManager
 
 class SauteGame:
     def __init__(self, screen, difficulty):
@@ -50,7 +50,9 @@ class SauteGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((30, 30, 30))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fonddehors.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.perso.draw(self.screen)
         self.wii_manager.draw(self.screen)
         pygame.display.flip()
@@ -70,6 +72,6 @@ class SauteGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = SauteGame(screen, 5)
+    game = SauteGame(screen, 0)
     game.run()
     pygame.quit()

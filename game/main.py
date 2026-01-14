@@ -20,6 +20,7 @@ class GameLauncher:
         pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
         pygame.mixer.init()
+        self.WIDTH, self.HEIGHT = width, height
         self.screen = pygame.display.set_mode((width, height))
         self.running = True
         self.titlefont = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 150)
@@ -33,6 +34,10 @@ class GameLauncher:
         self.soundWin = pygame.mixer.Sound("artwork/bruit/Tu.wav")
 
         self.joueur = Joueur("Anonymous")
+
+        self.difficulty = 0
+
+        self.background = pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png").convert()
 
         # Liste de tous les mini-jeux disponibles
         self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, 
@@ -52,7 +57,7 @@ class GameLauncher:
         self.vu = []
 
     def run(self):
-        difficulty = 0
+        self.difficulty = 0
         nbGames = 0
         while self.joueur.get_lives() > 0 and self.running:
             games_to_play = random.sample(self.all_games, 5)
@@ -61,27 +66,27 @@ class GameLauncher:
                 if not self.running:
                     break
                 self.consignes_screen(game_class)
-                mini_game = game_class(self.screen, difficulty)
+                mini_game = game_class(self.screen, self.difficulty)
                 mini_game.run()
 
                 if mini_game.game_over:
                     self.joueur.lose_life()
                     if self.joueur.get_lives() == 0:
                         self.soundLose.play()
-                        self.game_over(difficulty)
+                        self.game_over()
                         self.demander_nom()
                         self.save_score()
                         return   
-                    self.status(0, True, difficulty)
+                    self.status(0, True)
                 else:
-                    points_earned = 100 + (difficulty * 100)
+                    points_earned = 100 + (self.difficulty * 100)
                     self.joueur.add_score(points_earned)
                     self.soundWin.play()
-                    self.status(points_earned, False, difficulty)
+                    self.status(points_earned, False)
 
                 nbGames += 1
-                if difficulty < 4 and nbGames % 5 == 0:
-                    difficulty += 1
+                if self.difficulty < 4 and nbGames % 5 == 0:
+                    self.difficulty += 1
 
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
@@ -95,7 +100,8 @@ class GameLauncher:
             instructions = self.consignes[game_class]
             self.vu.append(game_class)
             pygame.display.set_caption("Consignes")
-            self.screen.fill((30, 30, 30))
+            background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png").convert(), (self.WIDTH, self.HEIGHT))
+            self.screen.blit(background, (0,0))
             consigne_running = True
             start_time = pygame.time.get_ticks()
             consigne_duration = 3000
@@ -113,14 +119,29 @@ class GameLauncher:
                 self.screen.blit(nomJeu, ((self.screen.get_width() // 2 - nomJeu.get_width() // 2), (self.screen.get_height() // 2 - nomJeu.get_height() // 2) - 250))
                 self.screen.blit(description, ((self.screen.get_width() // 2 - description.get_width() // 2), (self.screen.get_height() // 2 - description.get_height() // 2) - 120)) 
 
+                arrow_size = (150, 150)
+                base_img = pygame.image.load(f"artwork/{self.difficulty}/mouv.png").convert_alpha()
+                base_img = pygame.transform.scale(base_img, arrow_size)
+
+                screen_center_x = self.screen.get_width() // 2
+                screen_center_y = self.screen.get_height() // 2 + 140
+
                 if "haut" in fleches:
-                    print('haut')
+                    fleche = base_img 
+                    pos = fleche.get_rect(center=(screen_center_x, screen_center_y - 120))
+                    self.screen.blit(fleche, pos)
                 if "bas" in fleches:
-                    print('haut')
+                    fleche = pygame.transform.rotate(base_img, 180)
+                    pos = fleche.get_rect(center=(screen_center_x, screen_center_y + 120))
+                    self.screen.blit(fleche, pos)
                 if "gauche" in fleches:
-                    print('haut')
+                    fleche = pygame.transform.rotate(base_img, 90)
+                    pos = fleche.get_rect(center=(screen_center_x - 120, screen_center_y))
+                    self.screen.blit(fleche, pos)
                 if "droite" in fleches:
-                    print('haut')
+                    fleche = pygame.transform.rotate(base_img, -90)
+                    pos = fleche.get_rect(center=(screen_center_x + 120, screen_center_y))
+                    self.screen.blit(fleche, pos)
                 
                 current_time = pygame.time.get_ticks()
                 if current_time - start_time >= consigne_duration:
@@ -151,11 +172,11 @@ class GameLauncher:
         )
 
         #Pluto
-        pluto_original = pygame.image.load(f"artwork/{0}/plutoboule.png").convert_alpha()
+        pluto_original = pygame.image.load(f"artwork/{self.difficulty}/plutoboule.png").convert_alpha()
 
         #Cosmos
         button_width, button_height = 250, 80
-        cosmos_original = pygame.image.load(f"artwork/{0}/cosmosboule.png").convert_alpha()
+        cosmos_original = pygame.image.load(f"artwork/{self.difficulty}/cosmosboule.png").convert_alpha()
 
         #rotate
         pluto_angle = 0
@@ -192,7 +213,8 @@ class GameLauncher:
                         self.afficher_scores()
 
                     
-            self.screen.fill((30, 30, 30))
+            background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+            self.screen.blit(background, (0,0))
 
             #mouse button and colors
             mouse_pos = pygame.mouse.get_pos()
@@ -228,7 +250,7 @@ class GameLauncher:
             
             pygame.display.flip()
 
-    def status(self, score, game_over=False, difficulty=0):
+    def status(self, score, game_over=False):
         pygame.display.set_caption("Informations")
         #imgs
         liveFull = pygame.image.load(f"artwork/life/pleine.png").convert_alpha()
@@ -239,14 +261,15 @@ class GameLauncher:
         liveEmpty = pygame.transform.smoothscale(liveEmpty, (life_size, life_size))
 
         if game_over:
-            cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmossad.png").convert_alpha()
-            pluto_img = pygame.image.load(f"artwork/{difficulty}/plutosad.png").convert_alpha()
+            cosmos_img = pygame.image.load(f"artwork/{self.difficulty}/cosmossad.png").convert_alpha()
+            pluto_img = pygame.image.load(f"artwork/{self.difficulty}/plutosad.png").convert_alpha()
         else:
-            cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmoshappy.png").convert_alpha()
-            pluto_img = pygame.image.load(f"artwork/{difficulty}/plutohappy.png").convert_alpha()
+            cosmos_img = pygame.image.load(f"artwork/{self.difficulty}/cosmoshappy.png").convert_alpha()
+            pluto_img = pygame.image.load(f"artwork/{self.difficulty}/plutohappy.png").convert_alpha()
 
 
-        self.screen.fill((30, 30, 30))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png").convert(), (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0,0))
 
         character_size = 200
         cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
@@ -299,13 +322,14 @@ class GameLauncher:
 
             pygame.display.flip()
 
-    def game_over(self, difficulty):
+    def game_over(self):
         pygame.display.set_caption("Game Over")
         
-        cosmos_img = pygame.image.load(f"artwork/{difficulty}/cosmossad.png").convert_alpha()
-        pluto_img = pygame.image.load(f"artwork/{difficulty}/plutosad.png").convert_alpha()
+        cosmos_img = pygame.image.load(f"artwork/{self.difficulty}/cosmossad.png").convert_alpha()
+        pluto_img = pygame.image.load(f"artwork/{self.difficulty}/plutosad.png").convert_alpha()
 
-        self.screen.fill((30, 30, 30))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png").convert(), (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0,0))
 
         character_size = 200
         cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
@@ -345,7 +369,8 @@ class GameLauncher:
         typing_running = True
         
         while typing_running:
-            self.screen.fill((30, 30, 30))
+            background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+            self.screen.blit(background, (0,0))
             
             prompt_text = self.titlefont.render("Tu t'appelle ? ", True, (255, 255, 255))
             cmd_text = self.font.render("(Entrée pour valider, Echap pour annuler)", True, (255, 255, 255))
@@ -408,7 +433,8 @@ class GameLauncher:
         pluto_img = pygame.image.load(f"artwork/{0}/plutohappy.png").convert_alpha()
 
 
-        self.screen.fill((30, 30, 30))
+        background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0,0))
 
         character_size = 200
         cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
@@ -421,7 +447,6 @@ class GameLauncher:
         filename = "scoreHistory.json"
         scores = []
 
-        # Chargement des scores
         if os.path.exists(filename):
             with open(filename, "r", encoding="utf-8") as file:
                 try:
@@ -429,10 +454,8 @@ class GameLauncher:
                 except json.JSONDecodeError:
                     scores = []
 
-        # On garde les 10 meilleurs
         top_scores = scores[:10]
 
-        # Bouton Retour
         button_width, button_height = 250, 60
         Bback = pygame.Rect(
             self.screen.get_width() // 2 - button_width // 2,
@@ -443,18 +466,16 @@ class GameLauncher:
 
         showing_scores = True
         while showing_scores:
-            self.screen.fill((30, 30, 30))
+            background = pygame.transform.scale(self.background, (self.WIDTH, self.HEIGHT))
+            self.screen.blit(background, (0,0))
             
-            # Titre
             title = self.consignefont.render("TOP 10 SCORES", True, (255, 200, 100))
             self.screen.blit(title, (self.screen.get_width() // 2 - title.get_width() // 2, 20))
 
-            # Affichage de la liste
             for i, entry in enumerate(top_scores):
                 color = (255, 255, 255)
-                if i == 0: color = (255, 215, 0) # Or pour le 1er
-                elif i == 1: color = (192, 192, 192) # Argent pour le 2e
-                elif i == 2: color = (205, 127, 50) # Bronze pour le 3e
+                if i == 0: color = (255, 215, 0) 
+                elif i == 2: color = (205, 127, 50) 
 
                 txt_name = self.font.render(f"{i+1}. {entry['nom']}", True, color)
                 txt_score = self.font.render(str(entry['score']), True, color)
@@ -463,7 +484,6 @@ class GameLauncher:
                 self.screen.blit(txt_name, (self.screen.get_width() // 2 - 250, y_pos))
                 self.screen.blit(txt_score, (self.screen.get_width() // 2 + 150, y_pos))
 
-            # Gestion du bouton Retour
             mouse_pos = pygame.mouse.get_pos()
             hover = Bback.collidepoint(mouse_pos)
             color_btn = (200, 50, 50) if hover else (150, 30, 30)

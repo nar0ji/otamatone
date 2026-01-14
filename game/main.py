@@ -18,6 +18,7 @@ class GameLauncher:
         self.screen = pygame.display.set_mode((width, height))
         self.running = True
         self.titlefont = pygame.font.Font(None, 150)
+        self.consignefont = pygame.font.Font(None, 80)
         self.font = pygame.font.Font(None, 50)
 
         self.joueur = Joueur("Anonymous")
@@ -26,6 +27,17 @@ class GameLauncher:
         self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, 
                           ProtectionGame, RituelGame, NettoyerGame, SauteGame,
                           PizzaGame]
+
+        self.consignes ={MeteorGame:["Attention aux météorites !","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
+                         PortailGame:["Traverse le portail","Dirige le vaisseau pour atteindre le portail.","haut,bas,gauche,droite"],
+                         ChickenGame:["Nourrit Poulette","Fait manger toutes les graine à la poule.","haut,bas"],
+                         EquilibreGame:["The floor is lava","Maintiens la boule en équilibre sur la platforme en penchant celle-ci.","gauche,droite"],
+                         ProtectionGame:["Deploie les boucliers","Protège les personnages en déployant des boucliers au bon moment.","gauche,droite"],
+                         RituelGame:["Rituel de recherche de l'Otamatone","Réalise le rituel en reproduisant de mémoire la séquence.","haut,bas,gauche,droite"],
+                         NettoyerGame:["Nettoyage de printemps","Utilise l'éponge pour nettoyer la poussière.","haut,bas,gauche,droite"],
+                         SauteGame:["Saute mon lapin","Fais sauter le personnage pour éviter les obstacles.","haut"],
+                         PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"]}
+        self.vu = []
 
     def run(self):
         difficulty = 0
@@ -36,6 +48,7 @@ class GameLauncher:
             for game_class in games_to_play:
                 if not self.running:
                     break
+                self.consignes_screen(game_class)
                 mini_game = game_class(self.screen, difficulty)
                 mini_game.run()
 
@@ -59,6 +72,46 @@ class GameLauncher:
 
         pygame.quit()
         sys.exit()
+
+    def consignes_screen(self, game_class):
+        if game_class not in self.vu:
+            instructions = self.consignes[game_class]
+            self.vu.append(game_class)
+            pygame.display.set_caption("Consignes")
+            self.screen.fill((30, 30, 30))
+            consigne_running = True
+            start_time = pygame.time.get_ticks()
+            consigne_duration = 3000
+
+            fleches = instructions[2]
+
+            while consigne_running:
+
+                for event in pygame.event.get():
+                    if event.type == pygame.QUIT:
+                        consigne_running = False
+
+                nomJeu = self.consignefont.render(f"{instructions[0]}", True, (255, 255, 255))
+                description = self.font.render(f"{instructions[1]}", True, (255, 255, 255))
+                self.screen.blit(nomJeu, ((self.screen.get_width() // 2 - nomJeu.get_width() // 2), (self.screen.get_height() // 2 - nomJeu.get_height() // 2) - 250))
+                self.screen.blit(description, ((self.screen.get_width() // 2 - description.get_width() // 2), (self.screen.get_height() // 2 - description.get_height() // 2) - 120)) 
+
+                if "haut" in fleches:
+                    print('haut')
+                if "bas" in fleches:
+                    print('haut')
+                if "gauche" in fleches:
+                    print('haut')
+                if "droite" in fleches:
+                    print('haut')
+                
+                current_time = pygame.time.get_ticks()
+                if current_time - start_time >= consigne_duration:
+                    consigne_running = False
+
+                pygame.display.flip()
+
+            
 
 
     def acceuil(self):

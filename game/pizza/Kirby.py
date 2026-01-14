@@ -24,5 +24,5 @@ class Kirby:
         self.x = max(0, min(self.x, self.width - self.sizew))
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.sizew, self.sizeh)
+        return pygame.Rect(self.x+25, self.y+90, self.sizew-50, self.sizeh-100)
 

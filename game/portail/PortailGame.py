@@ -1,6 +1,6 @@
 import pygame
-from Vaiseau import Vaiseau
-from Portail import Portail
+from game.portail.Vaiseau import Vaiseau
+from game.portail.Portail import Portail
 
 class PortailGame:
     def __init__(self, screen, difficulty):

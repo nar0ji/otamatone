@@ -12,7 +12,7 @@ class Platforme:
         self.platform_height = 20
 
         self.x = width // 2
-        self.y = height // 2 + 100
+        self.y = height // 2 -10
 
         self.angle = 0.1
         self.tilt = 0

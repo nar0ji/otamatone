@@ -31,6 +31,8 @@ class EquilibreGame:
         self.platforme = Platforme(difficulty, self.WIDTH, self.HEIGHT)
         self.perso = Perso(difficulty, imgPerso, self.platforme.width, self.platforme.height, self.platforme.tilt)
 
+        self.sound_fall = pygame.mixer.Sound("artwork/bruit/Ouaaa.wav")
+
         self.running = True
         self.game_over = False
 
@@ -47,9 +49,12 @@ class EquilibreGame:
         self.last_time = current_time
 
         self.platforme.update(delta, self.perso.x)
-        self.perso.update(delta, self.platforme)
+        on = self.perso.update(delta, self.platforme)
 
-        if self.perso.y > self.HEIGHT:
+        if on == False:
+            self.sound_fall.play()
+
+        if self.perso.y > self.HEIGHT + 200:
             self.running = False
             self.game_over = True
 

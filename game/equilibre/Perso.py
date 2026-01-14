@@ -9,8 +9,9 @@ class Perso:
         self.vel_x = 0
         self.vel_y = 0 
         self.on_platform = True
-        self.gravity_effect = 15.0 + (difficulty * 10)
+        self.gravity_effect = 100.0 + (difficulty * 2.5)
         self.fall_speed = 800
+        
 
 
     def draw(self, screen):
@@ -42,4 +43,6 @@ class Perso:
             # Physique de chute libre (hors de la plateforme)
             self.vel_y += self.fall_speed * dt
             self.y += self.vel_y * dt
-            self.x += self.vel_x # Elle garde son élan horizontal
+            self.x += self.vel_x 
+
+        return self.on_platform

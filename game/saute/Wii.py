@@ -3,22 +3,23 @@ import random
 
 class Wiis:
     def __init__(self, x, y, difficulty):
-        self.img = None
-        self.size = 20
+        self.img = pygame.image.load(f"artwork/{difficulty}/tombe.png").convert_alpha()
+        self.sizew = 30
+        self.sizeh = 75
         self.x = x
         self.y = y 
         self.speed = 400 + (difficulty * 150)
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.size // 2, self.size)
+        return pygame.Rect(self.x, self.y, self.sizew, self.sizeh)
 
     def draw(self, screen):
-        pygame.draw.rect(
-            screen,
-            (255, 0, 0),
-            (int(self.x), int(self.y), int(self.size // 2), int(self.size))
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.sizew), int(self.sizeh))
         )
-
+        rotated = pygame.transform.rotate(scaled, -90)
+        screen.blit(rotated,(self.x, self.y))
     def update(self, delta):
         self.x -= self.speed * delta
 

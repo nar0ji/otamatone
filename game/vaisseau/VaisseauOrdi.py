@@ -36,9 +36,15 @@ class Ordi:
         self.y += dir
         self.y = max(0, min(self.y, self.height - self.size))
 
-    def update(self, dt):
-            self.movey(random.choice([-30, 0, 30]))
-            self.movex(random.choice([-30, 0, 30]))
+    def update(self, dt, player_rect):
+        x = random.choice([-30, 0, 30])
+        y = random.choice([-30, 0, 30])
+        rect = pygame.Rect(x, y, self.size, self.size)
+        while player_rect.colliderect(rect):
+            x = random.choice([-30, 0, 30])
+            y = random.choice([-30, 0, 30])
+        self.movey(y)
+        self.movex(x)
 
 
 
@@ -54,13 +60,13 @@ class OrdiManager:
         self.difficulty = difficulty
 
         self.nb = 3
-        player_rect = player.get_rect()
+        self.player_rect = player.get_rect()
 
         for i in range(self.nb):
             x = random.randint(0, self.screen_width)
             y = random.randint(0, self.screen_height)
             rect = pygame.Rect(x, y, 50 + difficulty * 10, 50 + difficulty * 10)
-            while player_rect.colliderect(rect):
+            while self.player_rect.colliderect(rect):
                 x = random.randint(0, self.screen_width)
                 y = random.randint(0, self.screen_height)
                 rect = pygame.Rect(x, y, 50 + difficulty * 10, 50 + difficulty * 10)
@@ -73,7 +79,7 @@ class OrdiManager:
 
         # Mise à jour des ordis
         for ordi in self.ordis:
-            ordi.update(delta)
+            ordi.update(delta, self.player_rect)
 
     def draw(self, screen):
         for ordi in self.ordis:

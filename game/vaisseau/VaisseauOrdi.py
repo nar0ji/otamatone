@@ -4,8 +4,8 @@ import random
 
 class Ordi:
     def __init__(self, difficulty, width, height, x, y):
-        self.img = pygame.image.load(f"artwork/{difficulty}/meteorite.png").convert_alpha()
-        self.size = 50+ difficulty * 10
+        self.img = pygame.image.load(f"artwork/{difficulty}/vaisseau2.png").convert_alpha()
+        self.size = 50 + difficulty * 20
         self.width = width
         self.height = height
         self.x = x

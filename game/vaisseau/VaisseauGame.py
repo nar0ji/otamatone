@@ -1,6 +1,6 @@
 import pygame
-from game.vaisseau.VaisseauPlayer import Vaisseau
-from game.vaisseau.VaisseauOrdi import OrdiManager
+from VaisseauPlayer import Vaisseau
+from VaisseauOrdi import OrdiManager
 
 
 class VaisseauGame:
@@ -51,7 +51,9 @@ class VaisseauGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.vaisseau.draw(self.screen)
         self.ordiManager.draw(self.screen)
 
@@ -73,6 +75,6 @@ class VaisseauGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 800))
-    game = VaisseauGame(screen, 5)
+    game = VaisseauGame(screen, 4)
     game.run()
     pygame.quit()

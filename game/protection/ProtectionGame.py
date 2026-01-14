@@ -28,8 +28,8 @@ class ProtectionGame:
 
         self.cosmos = Perso(self.WIDTH // 2 + 200, self.HEIGHT // 2+ 150, pygame.image.load(f"artwork/{difficulty}/cosmos.png").convert_alpha())
         self.pluto = Perso(self.WIDTH // 2 - 350, self.HEIGHT // 2 + 150, pygame.image.load(f"artwork/{difficulty}/pluto.png").convert_alpha())
-        self.bouclierC = Bouclier(self.cosmos.x +70, self.cosmos.y+70)
-        self.bouclierP = Bouclier(self.pluto.x+70, self.pluto.y+70)
+        self.bouclierC = Bouclier(self.cosmos.x-10, self.cosmos.y-50, f"artwork/{difficulty}/bouclierc.png")
+        self.bouclierP = Bouclier(self.pluto.x-10, self.pluto.y-50, f"artwork/{difficulty}/bouclierp.png")
         self.laser_manager = LaserManager(difficulty, self.WIDTH)
 
 
@@ -70,7 +70,9 @@ class ProtectionGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fonddehors.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         if self.bouclierC.active:
             self.bouclierC.draw(self.screen)
         if self.bouclierP.active:
@@ -97,6 +99,6 @@ class ProtectionGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = ProtectionGame(screen, 5)
+    game = ProtectionGame(screen, 0)
     game.run()
     pygame.quit()

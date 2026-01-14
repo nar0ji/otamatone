@@ -3,21 +3,22 @@ import random
 
 class Laser:
     def __init__(self, x, y, difficulty):
-        self.img = None
-        self.size = 20
+        self.img = pygame.image.load(f"artwork/{difficulty}/tombe.png").convert_alpha()
+        self.sizew = 20
+        self.sizeh = 60
         self.x = x 
         self.y = y - (difficulty * 100)
         self.speed = 400 + (difficulty * 50)
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.size // 2, self.size)
+        return pygame.Rect(self.x, self.y, self.sizew, self.sizeh)
 
     def draw(self, screen):
-        pygame.draw.rect(
-            screen,
-            (255, 0, 0),
-            (int(self.x), int(self.y), int(self.size // 2), int(self.size))
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.sizew), int(self.sizeh))
         )
+        screen.blit(scaled, (self.x, self.y))
 
     def update(self, delta):
         self.y += self.speed * delta

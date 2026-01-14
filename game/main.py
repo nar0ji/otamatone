@@ -189,7 +189,7 @@ class GameLauncher:
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bscore.collidepoint(event.pos): 
-                        self.running = False
+                        self.afficher_scores()
 
                     
             self.screen.fill((30, 30, 30))
@@ -400,6 +400,90 @@ class GameLauncher:
 
         with open(filename, "w", encoding="utf-8") as file:
             json.dump(history, file, indent=4, ensure_ascii=False)
+
+    def afficher_scores(self):
+        pygame.display.set_caption("Tableau des Scores")
+
+        cosmos_img = pygame.image.load(f"artwork/{0}/cosmoshappy.png").convert_alpha()
+        pluto_img = pygame.image.load(f"artwork/{0}/plutohappy.png").convert_alpha()
+
+
+        self.screen.fill((30, 30, 30))
+
+        character_size = 200
+        cosmos_img = pygame.transform.smoothscale(cosmos_img, (character_size, character_size))
+        pluto_img = pygame.transform.smoothscale(pluto_img, (character_size, character_size))
+
+        cosmos_pos = (self.screen.get_width() // 2 + 300 , self.screen.get_height() // 2 - character_size // 2 + 200)
+        pluto_pos = (self.screen.get_width() // 2 - 500, self.screen.get_height() // 2 - character_size // 2 + 200)
+
+
+        filename = "scoreHistory.json"
+        scores = []
+
+        # Chargement des scores
+        if os.path.exists(filename):
+            with open(filename, "r", encoding="utf-8") as file:
+                try:
+                    scores = json.load(file)
+                except json.JSONDecodeError:
+                    scores = []
+
+        # On garde les 10 meilleurs
+        top_scores = scores[:10]
+
+        # Bouton Retour
+        button_width, button_height = 250, 60
+        Bback = pygame.Rect(
+            self.screen.get_width() // 2 - button_width // 2,
+            self.screen.get_height() - 100,
+            button_width,
+            button_height
+        )
+
+        showing_scores = True
+        while showing_scores:
+            self.screen.fill((30, 30, 30))
+            
+            # Titre
+            title = self.consignefont.render("TOP 10 SCORES", True, (255, 200, 100))
+            self.screen.blit(title, (self.screen.get_width() // 2 - title.get_width() // 2, 20))
+
+            # Affichage de la liste
+            for i, entry in enumerate(top_scores):
+                color = (255, 255, 255)
+                if i == 0: color = (255, 215, 0) # Or pour le 1er
+                elif i == 1: color = (192, 192, 192) # Argent pour le 2e
+                elif i == 2: color = (205, 127, 50) # Bronze pour le 3e
+
+                txt_name = self.font.render(f"{i+1}. {entry['nom']}", True, color)
+                txt_score = self.font.render(str(entry['score']), True, color)
+                
+                y_pos = 125 + i * 45
+                self.screen.blit(txt_name, (self.screen.get_width() // 2 - 250, y_pos))
+                self.screen.blit(txt_score, (self.screen.get_width() // 2 + 150, y_pos))
+
+            # Gestion du bouton Retour
+            mouse_pos = pygame.mouse.get_pos()
+            hover = Bback.collidepoint(mouse_pos)
+            color_btn = (200, 50, 50) if hover else (150, 30, 30)
+            
+            pygame.draw.rect(self.screen, color_btn, Bback, border_radius=12)
+            back_text = self.font.render("RETOUR", True, (255, 255, 255))
+            self.screen.blit(back_text, (Bback.centerx - back_text.get_width()//2, Bback.centery - back_text.get_height()//2))
+
+            self.screen.blit(cosmos_img, cosmos_pos)
+            self.screen.blit(pluto_img, pluto_pos)
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+                    showing_scores = False
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if Bback.collidepoint(event.pos):
+                        showing_scores = False 
+
+            pygame.display.flip()
        
 
 

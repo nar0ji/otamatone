@@ -12,10 +12,12 @@ from game.rituel.RituelGame import RituelGame
 from game.nettoyer.NettoyerGame import NettoyerGame
 from game.saute.SauteGame import SauteGame
 from game.pizza.PizzaGame import PizzaGame
+from game.vaisseau.VaisseauGame import VaisseauGame
 from game.Joueur import Joueur
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
+        pygame.mixer.pre_init(44100, -16, 2, 512)
         pygame.init()
         pygame.mixer.init()
         self.screen = pygame.display.set_mode((width, height))
@@ -25,14 +27,17 @@ class GameLauncher:
         self.font = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 50)
 
         pygame.mixer.music.load("artwork/music/Otamatone_game.mp3")
-        pygame.mixer.music.set_volume(1)
+        pygame.mixer.music.set_volume(0.5)
+
+        self.soundLose = pygame.mixer.Sound("artwork/bruit/Tesnul.wav")
+        self.soundWin = pygame.mixer.Sound("artwork/bruit/Tu.wav")
 
         self.joueur = Joueur("Anonymous")
 
         # Liste de tous les mini-jeux disponibles
         self.all_games = [MeteorGame, PortailGame, ChickenGame, EquilibreGame, 
                           ProtectionGame, RituelGame, NettoyerGame, SauteGame,
-                          PizzaGame]
+                          PizzaGame, VaisseauGame]
 
         self.consignes ={MeteorGame:["Météorites en vue !","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
                          PortailGame:["Swouch","Dirige le vaisseau pour traverser le portail.","haut,bas,gauche,droite"],
@@ -42,7 +47,8 @@ class GameLauncher:
                          RituelGame:["Rituel de recherche de l'Otamatone","Réalise le rituel en reproduisant de mémoire la séquence.","haut,bas,gauche,droite"],
                          NettoyerGame:["Nettoyage de printemps","Utilise l'éponge pour nettoyer la poussière.","haut,bas,gauche,droite"],
                          SauteGame:["Saute les Wii","Saute pour éviter les obstacles.","haut"],
-                         PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"]}
+                         PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"],
+                         VaisseauGame:["Regarde ta route idiot","Esquive les vaisseaux ennemies alcolisé","haut,bas,gauche,droite"]}
         self.vu = []
 
     def run(self):
@@ -61,14 +67,16 @@ class GameLauncher:
                 if mini_game.game_over:
                     self.joueur.lose_life()
                     if self.joueur.get_lives() == 0:
+                        self.soundLose.play()
                         self.game_over(difficulty)
                         self.demander_nom()
                         self.save_score()
-                        return
+                        return   
                     self.status(0, True, difficulty)
                 else:
                     points_earned = 100 + (difficulty * 100)
                     self.joueur.add_score(points_earned)
+                    self.soundWin.play()
                     self.status(points_earned, False, difficulty)
 
                 nbGames += 1
@@ -268,6 +276,7 @@ class GameLauncher:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     status_running = False
+
 
             #texts
             score_text = self.titlefont.render(f"Score : {self.joueur.get_score()}", True, (255, 255, 255))

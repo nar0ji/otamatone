@@ -30,6 +30,8 @@ class NettoyerGame:
         for i in range(difficulty + 3):
             self.lapins.append(Lapin(difficulty, self.WIDTH, self.HEIGHT))
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Shing.wav")
+
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -47,6 +49,7 @@ class NettoyerGame:
 
         for lapin in self.lapins[:]:
             if eponge_rect.colliderect(lapin.get_rect()):
+                self.sound.play()
                 self.lapins.remove(lapin)
 
         if not self.lapins:

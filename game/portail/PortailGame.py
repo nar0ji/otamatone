@@ -25,6 +25,8 @@ class PortailGame:
         self.vaiseau = Vaiseau(difficulty, self.WIDTH, self.HEIGHT)
         self.portail = Portail(difficulty, self.WIDTH, self.HEIGHT)
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Portail.wav")
+
         self.running = True
         self.game_over = False
 
@@ -44,6 +46,7 @@ class PortailGame:
 
 
         if self.vaiseau.get_rect().colliderect(self.portail.get_rect()):
+            self.sound.play()
             self.running = False
 
         if current_time - self.start_time >= self.game_duration:

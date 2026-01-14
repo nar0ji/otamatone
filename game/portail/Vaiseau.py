@@ -5,7 +5,7 @@ import random
 class Vaiseau:
     def __init__(self, difficulty, width, height):
         self.img = pygame.image.load(f"artwork/{difficulty}/vaisseau.png").convert_alpha()
-        self.size = 150
+        self.size = 100
         self.width = width
         self.height = height
 

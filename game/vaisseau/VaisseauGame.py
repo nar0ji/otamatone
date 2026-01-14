@@ -26,6 +26,8 @@ class VaisseauGame:
         self.vaisseau = Vaisseau(difficulty, self.WIDTH, self.HEIGHT)
         self.ordiManager = OrdiManager(difficulty, self.WIDTH, self.HEIGHT, self.vaisseau)
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Prouuu.wav")
+
         self.running = True
         self.game_over = False
 
@@ -44,6 +46,7 @@ class VaisseauGame:
 
         # collision check
         if self.ordiManager.check_collision(self.vaisseau):
+            self.sound.play()
             self.running = False
             self.game_over = True
 
@@ -73,6 +76,6 @@ class VaisseauGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 800))
-    game = VaisseauGame(screen, 5)
+    game = VaisseauGame(screen, 4)
     game.run()
     pygame.quit()

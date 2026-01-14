@@ -1,6 +1,8 @@
 import pygame
 import sys
 import random
+import json
+import os
 from game.portail.PortailGame import PortailGame
 from game.meteor.MeteorGame import MeteorGame
 from game.poule.ChickenGame import ChickenGame
@@ -60,6 +62,8 @@ class GameLauncher:
                     self.joueur.lose_life()
                     if self.joueur.get_lives() == 0:
                         self.game_over(difficulty)
+                        self.demander_nom()
+                        self.save_score()
                         return
                     self.status(0, True, difficulty)
                 else:
@@ -326,6 +330,67 @@ class GameLauncher:
             
 
             pygame.display.flip()
+
+    def demander_nom(self):
+        nom_saisi = ""
+        typing_running = True
+        
+        while typing_running:
+            self.screen.fill((30, 30, 30))
+            
+            prompt_text = self.titlefont.render("Tu t'appelle ? ", True, (255, 255, 255))
+            cmd_text = self.font.render("(Entrée pour valider, Echap pour annuler)", True, (255, 255, 255))
+            name_display = self.titlefont.render(nom_saisi + "_", True, (255, 200, 100))
+            
+            self.screen.blit(prompt_text, (self.screen.get_width() // 2 - prompt_text.get_width() // 2 +50, 70))
+            self.screen.blit(cmd_text, (self.screen.get_width() // 2 - prompt_text.get_width() // 2, 250))
+            self.screen.blit(name_display, (self.screen.get_width() // 2 - name_display.get_width() // 2, 350))
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    self.running = False
+                    typing_running = False
+                
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:  
+                        if nom_saisi.strip() != "":
+                            self.joueur.name = nom_saisi 
+                        typing_running = False
+                    
+                    elif event.key == pygame.K_ESCAPE: 
+                        typing_running = False 
+                    
+                    elif event.key == pygame.K_BACKSPACE:
+                        nom_saisi = nom_saisi[:-1]
+                    
+                    else:
+                        if len(nom_saisi) < 15:
+                            nom_saisi += event.unicode
+
+            pygame.display.flip()
+
+    def save_score(self):
+        new_data = {
+            "nom": self.joueur.name,
+            "score": self.joueur.get_score()
+        }
+        filename = "scoreHistory.json"
+        
+        if os.path.exists(filename):
+            with open(filename, "r", encoding="utf-8") as file:
+                try:
+                    history = json.load(file)
+                except json.JSONDecodeError:
+                    history = [] 
+        else:
+            history = []
+
+        history.append(new_data)
+        
+        history = sorted(history, key=lambda x: x['score'], reverse=True)
+
+        with open(filename, "w", encoding="utf-8") as file:
+            json.dump(history, file, indent=4, ensure_ascii=False)
        
 
 

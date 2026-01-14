@@ -15,11 +15,15 @@ from game.Joueur import Joueur
 class GameLauncher:
     def __init__(self, width=1200, height=700):
         pygame.init()
+        pygame.mixer.init()
         self.screen = pygame.display.set_mode((width, height))
         self.running = True
-        self.titlefont = pygame.font.Font(None, 150)
-        self.consignefont = pygame.font.Font(None, 80)
-        self.font = pygame.font.Font(None, 50)
+        self.titlefont = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 150)
+        self.consignefont = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 80)
+        self.font = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 50)
+
+        pygame.mixer.music.load("artwork/music/Otamatone_game.mp3")
+        pygame.mixer.music.set_volume(1)
 
         self.joueur = Joueur("Anonymous")
 
@@ -28,14 +32,14 @@ class GameLauncher:
                           ProtectionGame, RituelGame, NettoyerGame, SauteGame,
                           PizzaGame]
 
-        self.consignes ={MeteorGame:["Attention aux météorites !","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
-                         PortailGame:["Traverse le portail","Dirige le vaisseau pour atteindre le portail.","haut,bas,gauche,droite"],
+        self.consignes ={MeteorGame:["Météorites en vue !","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
+                         PortailGame:["Swouch","Dirige le vaisseau pour traverser le portail.","haut,bas,gauche,droite"],
                          ChickenGame:["Nourrit Poulette","Fait manger toutes les graine à la poule.","haut,bas"],
                          EquilibreGame:["The floor is lava","Maintiens la boule en équilibre sur la platforme en penchant celle-ci.","gauche,droite"],
-                         ProtectionGame:["Deploie les boucliers","Protège les personnages en déployant des boucliers au bon moment.","gauche,droite"],
+                         ProtectionGame:["Toujours vivant rassurez vous","Protège les personnages en déployant leurs boucliers au bon moment.","gauche,droite"],
                          RituelGame:["Rituel de recherche de l'Otamatone","Réalise le rituel en reproduisant de mémoire la séquence.","haut,bas,gauche,droite"],
                          NettoyerGame:["Nettoyage de printemps","Utilise l'éponge pour nettoyer la poussière.","haut,bas,gauche,droite"],
-                         SauteGame:["Saute mon lapin","Fais sauter le personnage pour éviter les obstacles.","haut"],
+                         SauteGame:["Saute les Wii","Saute pour éviter les obstacles.","haut"],
                          PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"]}
         self.vu = []
 
@@ -56,6 +60,7 @@ class GameLauncher:
                     self.joueur.lose_life()
                     if self.joueur.get_lives() == 0:
                         self.game_over(difficulty)
+                        return
                     self.status(0, True, difficulty)
                 else:
                     points_earned = 100 + (difficulty * 100)
@@ -151,6 +156,10 @@ class GameLauncher:
         cosmos_base = pygame.transform.smoothscale(
             cosmos_original, (imgSize * 2, imgSize * 2)
         )
+
+        #musiq
+        if not pygame.mixer.music.get_busy(): 
+            pygame.mixer.music.play(-1)
         
         while self.running:
 
@@ -165,7 +174,6 @@ class GameLauncher:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bplay.collidepoint(event.pos):
                         self.run()   
-                        self.running = False
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bscore.collidepoint(event.pos): 
@@ -315,7 +323,6 @@ class GameLauncher:
             current_time = pygame.time.get_ticks()
             if current_time - start_time >= status_duration:
                 over_running = False
-                self.acceuil()
             
 
             pygame.display.flip()

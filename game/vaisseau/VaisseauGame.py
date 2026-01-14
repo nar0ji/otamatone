@@ -54,7 +54,9 @@ class VaisseauGame:
             self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.vaisseau.draw(self.screen)
         self.ordiManager.draw(self.screen)
 

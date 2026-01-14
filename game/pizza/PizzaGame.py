@@ -44,9 +44,9 @@ class PizzaGame:
 
         # Priorité claire
         if keys[pygame.K_RIGHT] and not keys[pygame.K_LEFT]:
-            self.perso.move(30+(self.difficulty*2))
+            self.perso.move(50+(self.difficulty*2))
         elif keys[pygame.K_LEFT] and not keys[pygame.K_RIGHT]:
-            self.perso.move(-30-(self.difficulty*2))
+            self.perso.move(-50-(self.difficulty*2))
         if current_time - self.start_time >= self.game_duration:
             self.running = False
 
@@ -56,7 +56,9 @@ class PizzaGame:
             self.game_over = True
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fonddehors.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.perso.draw(self.screen)
         self.pizza_manager.draw(self.screen)
 
@@ -78,6 +80,6 @@ class PizzaGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = PizzaGame(screen, 5)
+    game = PizzaGame(screen, 3)
     game.run()
     pygame.quit()

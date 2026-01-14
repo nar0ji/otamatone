@@ -17,7 +17,7 @@ class RituelGame:
         self.max_size = 500
 
         self.phase = "OBSERVATION" 
-        self.observation_duration = 3000 + ((difficulty + 1) // 2 * 1000)
+        self.observation_duration = 2000 + ((difficulty + 1) // 2 * 1000)
         self.start_time = pygame.time.get_ticks()
         self.last_time = pygame.time.get_ticks()
         self.game_duration = 5000
@@ -26,8 +26,9 @@ class RituelGame:
         self.game_over = False
 
         self.chaine = []
-        for _ in range(6 + (difficulty + 1) // 2):
+        for _ in range(3 + (difficulty + 1) // 2):
             self.chaine.append(Move(difficulty))
+        self.current_index = 0
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -36,10 +37,10 @@ class RituelGame:
                 sys.exit()
 
             if self.phase == "ACTION" and event.type == pygame.KEYDOWN and self.chaine:
-                expected_key = self.chaine[0].expected_key
+                expected_key = self.chaine[self.current_index].expected_key
                 if event.key == expected_key:
-                    self.chaine.pop(0)
-                    if not self.chaine:
+                    self.current_index +=1
+                    if self.current_index >= len(self.chaine):
                         self.running = False
                 else:
                     self.running = False
@@ -66,43 +67,51 @@ class RituelGame:
 
         if self.chaine:
             padding = 10  
-            move_sizes = [move.size for move in self.chaine]
+            max_width = self.WIDTH - padding
             
             lines = []
             current_line = []
             current_width = 0
-            max_width = self.WIDTH - padding
-
-            for move, size in zip(self.chaine, move_sizes):
-                if current_width + size > max_width:
+            for move in self.chaine:
+                if current_width + move.size > max_width:
                     lines.append(current_line)
                     current_line = []
                     current_width = 0
                 current_line.append(move)
-                current_width += size + padding
+                current_width += move.size + padding
             if current_line:
                 lines.append(current_line)
 
-            # Calculer la hauteur totale pour centrer verticalement
             line_height = max(move.size for move in self.chaine) + padding
             total_height = line_height * len(lines) - padding
             start_y = (self.HEIGHT - total_height) // 2
 
-            # Dessiner chaque ligne
+            global_idx = 0  
+            for line in lines:
+                line_width = sum(move.size for move in line) + padding * (len(line) - 1)
+                start_x = (self.WIDTH - line_width) // 2
+                y = start_y + lines.index(line) * line_height 
+
             for i, line in enumerate(lines):
                 line_width = sum(move.size for move in line) + padding * (len(line) - 1)
                 start_x = (self.WIDTH - line_width) // 2
                 y = start_y + i * line_height
-
                 x = start_x
+
                 for move in line:
                     if self.phase == "OBSERVATION":
                         move.draw(self.screen, (x + move.size // 2, y + move.size // 2))
-                        x += move.size + padding
+                    
                     elif self.phase == "ACTION":
                         rect_cache = pygame.Rect(x, y, move.size, move.size)
-                        pygame.draw.rect(self.screen, (255, 255, 255), rect_cache, 2)
-                        x += move.size + padding
+                        
+                        if global_idx < self.current_index:
+                            pygame.draw.rect(self.screen, (0, 255, 0), rect_cache, 3)  
+                        else:
+                            pygame.draw.rect(self.screen, (255, 255, 255), rect_cache, 2)
+                    
+                    x += move.size + padding
+                    global_idx += 1 
 
         pygame.display.flip()
 

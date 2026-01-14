@@ -1,6 +1,6 @@
 import pygame
-from VaisseauPlayer import Vaisseau
-from VaisseauOrdi import OrdiManager
+from game.vaisseau.VaisseauPlayer import Vaisseau
+from game.vaisseau.VaisseauOrdi import OrdiManager
 
 
 class VaisseauGame:
@@ -75,6 +75,6 @@ class VaisseauGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 800))
-    game = VaisseauGame(screen, 4)
+    game = VaisseauGame(screen, 5)
     game.run()
     pygame.quit()

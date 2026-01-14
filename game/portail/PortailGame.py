@@ -1,6 +1,6 @@
 import pygame
-from game.portail.Vaiseau import Vaiseau
-from game.portail.Portail import Portail
+from Vaiseau import Vaiseau
+from Portail import Portail
 
 class PortailGame:
     def __init__(self, screen, difficulty):
@@ -42,21 +42,24 @@ class PortailGame:
         self.vaiseau.update(delta)
         self.portail.update(delta)
 
-        # collision check
-        distance = self.vaiseau.center.distance_to(self.portail.center)
-        if distance <= (self.vaiseau.size / 2 + self.portail.size / 2):
+
+        if self.vaiseau.get_rect().colliderect(self.portail.get_rect()):
             self.running = False
 
         if current_time - self.start_time >= self.game_duration:
-            self.running = False
             self.game_over = True
+            self.running = False
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
-        self.vaiseau.draw(self.screen)
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondetoile.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.portail.draw(self.screen)
+        self.vaiseau.draw(self.screen)
 
         pygame.display.flip()
+
+
 
     def run(self):
         while self.running and not self.game_over:

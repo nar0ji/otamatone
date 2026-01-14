@@ -4,48 +4,43 @@ import random
 
 class Vaiseau:
     def __init__(self, difficulty, width, height):
-        self.img = None
-        self.size = 75
+        self.img = pygame.image.load(f"artwork/{difficulty}/vaisseau.png").convert_alpha()
+        self.size = 150
         self.width = width
         self.height = height
-        
-        self.center = self.center_inside_screen()
+
         self.speed = 700 * (1 + difficulty * 0.3)
-    
-    def center_inside_screen(self):
-        x = self.width // 2
-        y = self.height // 2
-        return (x, y)
+
+        self.x = self.width // 2
+        self.y = self.height // 2
+
+    def get_rect(self):
+        return pygame.Rect(self.x+25, self.y+25, self.size-50, self.size-50)
 
     def draw(self, screen):
-        pygame.draw.circle(
-            screen,
-            (255, 0, 0),
-            self.center,
-            self.size // 2
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.size), int(self.size))
         )
+        screen.blit(scaled, (self.x, self.y))
+
+    def movex(self, dir):
+        self.x += dir
+        self.x = max(0, min(self.x, self.width - self.size))
+
+    def movey(self, dir):
+        self.y += dir
+        self.y = max(0, min(self.y, self.height - self.size))
 
     def update(self, dt):
         keys = pygame.key.get_pressed()
 
-        direction = pygame.Vector2(0, 0)
-
         if keys[pygame.K_LEFT]:
-            direction.x -= 1
+            self.movex(-30)
         if keys[pygame.K_RIGHT]:
-            direction.x += 1
+            self.movex(30)
         if keys[pygame.K_UP]:
-            direction.y -= 1
+            self.movey(-30)
         if keys[pygame.K_DOWN]:
-            direction.y += 1
-
-        if direction.length() > 0:
-            direction = direction.normalize()
-
-        self.center += direction * self.speed * dt
-
-        radius = self.size // 2
-        self.center.x = max(radius, min(self.width - radius, self.center.x))
-        self.center.y = max(radius, min(self.height - radius, self.center.y))
-
+            self.movey(30)
     

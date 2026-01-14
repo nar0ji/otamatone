@@ -1,6 +1,6 @@
 import pygame
-from Perso import Perso
-from Wii import WiiManager
+from game.saute.Perso import Perso
+from game.saute.Wii import WiiManager
 
 class SauteGame:
     def __init__(self, screen, difficulty):

@@ -63,3 +63,5 @@ class GraineManager:
         for point in self.points[:]:
             if poule_rect.colliderect(point.get_rect()):
                 self.points.remove(point)
+                return True
+        return False

@@ -22,6 +22,8 @@ class ChickenGame:
         self.last_time = pygame.time.get_ticks()
         self.start_time = pygame.time.get_ticks()
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Blop.wav")
+
         self.game_over = False
 
     def handle_events(self):
@@ -46,7 +48,10 @@ class ChickenGame:
         if pygame.time.get_ticks() - self.start_time >= 5000:
             self.running = False
 
-        self.point_manager.check_collision(self.poule)
+        son = self.point_manager.check_collision(self.poule)
+
+        if son == True:
+            self.sound.play()
 
         if self.point_manager.reached_end():
             self.running = False

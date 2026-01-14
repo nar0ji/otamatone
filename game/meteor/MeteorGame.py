@@ -12,6 +12,8 @@ class MeteorGame:
 
         self.clock = pygame.time.Clock()
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Prouuu.wav")
+
         self.difficulty = difficulty
 
         # Paramètres jeu
@@ -44,6 +46,7 @@ class MeteorGame:
 
             if event.type == pygame.KEYDOWN:
                 if self.meteor and event.key == self.meteor.expected_key:
+                    self.sound.play()
                     self.spawn_meteor()
 
     def update(self):

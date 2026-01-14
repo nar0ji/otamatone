@@ -53,7 +53,9 @@ class ChickenGame:
             self.game_over = True
 
     def draw(self):
-        self.screen.fill((30, 30, 30))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/sol.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
         self.poule.draw(self.screen)
         self.point_manager.draw(self.screen)
         pygame.display.flip()

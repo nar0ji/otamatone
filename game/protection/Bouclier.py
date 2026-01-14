@@ -1,9 +1,10 @@
 import pygame
 
 class Bouclier:
-    def __init__(self, x, y):
-        self.img = None
-        self.size = 120
+    def __init__(self, x, y, img):
+        self.img = pygame.image.load(img).convert_alpha()
+        self.sizeh =50
+        self.sizew = 200
         self.x = x
         self.y = y
 
@@ -11,19 +12,18 @@ class Bouclier:
 
     def get_rect(self):
         return pygame.Rect(
-        self.x - self.size,
-        self.y - self.size,
-        self.size * 2,
-        self.size * 2
+        self.x - self.sizew -10,
+        self.y - self.sizeh,
+        self.sizew * 2,
+        self.sizeh * 2
     )
     
     def draw(self, screen):
-        pygame.draw.circle(
-            screen,
-            (0, 255, 0),
-            (int(self.x), int(self.y)),
-            int(self.size)
+        scaled = pygame.transform.scale(
+            self.img,
+            (int(self.sizew), int(self.sizeh))
         )
+        screen.blit(scaled, (self.x, self.y))
 
     def update(self):
         pass

@@ -3,8 +3,8 @@ import pygame
 
 class Poule:
     def __init__(self, difficulty):
-        self.img = pygame.image.load(f"artwork/{difficulty}/meteorite.png").convert_alpha()
-        self.size = 350
+        self.img = pygame.image.load(f"artwork/{difficulty}/poule.png").convert_alpha()
+        self.size = 250
         self.x = 900
         self.y = 200-(self.size//2)
 
@@ -15,7 +15,7 @@ class Poule:
         self.y = 600-(self.size//2)
 
     def get_rect(self):
-        return pygame.Rect(self.x, self.y, self.size, self.size)
+        return pygame.Rect(self.x+50, self.y, self.size-50, self.size)
 
     def draw(self, screen):
         scaled = pygame.transform.scale(

@@ -4,8 +4,8 @@ import random
 
 class Graine:
     def __init__(self, y, difficulty):
-        self.img = pygame.image.load(f"artwork/{difficulty}/meteorite.png").convert_alpha()
-        self.size = 50
+        self.img = pygame.image.load(f"artwork/{difficulty}/graine.png").convert_alpha()
+        self.size = 75
         self.x = 0
         self.y = y
         self.speed = 400 + 150*difficulty

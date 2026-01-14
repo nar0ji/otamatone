@@ -66,7 +66,9 @@ class RituelGame:
                 self.game_over = True
 
     def draw(self):
-        self.screen.fill((0, 0, 0))
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/fondrituel.png"),
+                                            (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0, 0))
 
         if self.chaine:
             padding = 10  
@@ -109,7 +111,7 @@ class RituelGame:
                         rect_cache = pygame.Rect(x, y, move.size, move.size)
                         
                         if global_idx < self.current_index:
-                            pygame.draw.rect(self.screen, (0, 255, 0), rect_cache, 3)  
+                            pygame.draw.rect(self.screen, (0, 255, 0), rect_cache)
                         else:
                             pygame.draw.rect(self.screen, (255, 255, 255), rect_cache, 2)
                     
@@ -134,6 +136,6 @@ class RituelGame:
 if __name__ == "__main__":
     pygame.init()
     screen = pygame.display.set_mode((1200, 700))
-    game = RituelGame(screen, 0)
+    game = RituelGame(screen, 3)
     game.run()
     pygame.quit()

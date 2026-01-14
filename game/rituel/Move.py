@@ -4,7 +4,7 @@ import random
 
 class Move:
     def __init__(self, difficulty):
-        self.img = pygame.image.load(f"artwork/{difficulty}/meteorite.png").convert_alpha()
+        self.img = pygame.image.load(f"artwork/{difficulty}/mouv.png").convert_alpha()
         self.size = 300
 
         # Rotation + touche associée

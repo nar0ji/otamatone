@@ -12,8 +12,8 @@ class Perso:
         self.y = self.floor_y
         
         self.vel_y = 0
-        self.gravity = 0.8 + (difficulty * 0.4)
-        self.jump_power = -20 - (difficulty * 4.8)
+        self.gravity = 1.4 + (difficulty * 0.5)
+        self.jump_power = -30 - (difficulty * 4.7)
         self.is_jumping = False
 
     def draw(self, screen):

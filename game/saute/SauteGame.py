@@ -18,6 +18,8 @@ class SauteGame:
         self.perso = Perso(difficulty, self.WIDTH, self.HEIGHT)
         self.wii_manager = WiiManager(difficulty, self.HEIGHT, self.WIDTH)
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Hyahou.wav")
+
         self.last_time = pygame.time.get_ticks()
         self.start_time = pygame.time.get_ticks()
 
@@ -30,6 +32,7 @@ class SauteGame:
 
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_UP:
+                    self.sound.play()
                     self.perso.jump()
 
     def update(self):

@@ -30,6 +30,8 @@ class RituelGame:
             self.chaine.append(Move(difficulty))
         self.current_index = 0
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Hammm.wav")
+
     def handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -39,6 +41,7 @@ class RituelGame:
             if self.phase == "ACTION" and event.type == pygame.KEYDOWN and self.chaine:
                 expected_key = self.chaine[self.current_index].expected_key
                 if event.key == expected_key:
+                    self.sound.play()
                     self.current_index +=1
                     if self.current_index >= len(self.chaine):
                         self.running = False

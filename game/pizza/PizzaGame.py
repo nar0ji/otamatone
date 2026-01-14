@@ -28,6 +28,8 @@ class PizzaGame:
         self.perso = Kirby(self.difficulty, self.WIDTH, self.HEIGHT)
         self.pizza_manager = PizzaManager(difficulty, self.WIDTH, self.HEIGHT)
 
+        self.sound = pygame.mixer.Sound("artwork/bruit/Niom.wav")
+
 
     def handle_events(self):
         for event in pygame.event.get():
@@ -51,7 +53,9 @@ class PizzaGame:
             self.running = False
 
         self.pizza_manager.update(delta)
-        self.pizza_manager.check_collision(self.perso)
+        son = self.pizza_manager.check_collision(self.perso)
+        if son == True:
+            self.sound.play()
         if self.pizza_manager.reached_end():
             self.game_over = True
 

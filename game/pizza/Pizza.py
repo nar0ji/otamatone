@@ -55,6 +55,8 @@ class PizzaManager:
         for pizza in self.pizzas[:]:
             if perso_rect.colliderect(pizza.get_rect()):
                 self.pizzas.remove(pizza)
+                return True
+        return False
 
     def reached_end(self):
         """Retourne True si un point atteint l'extrémité droite"""

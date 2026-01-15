@@ -14,6 +14,7 @@ from game.saute.SauteGame import SauteGame
 from game.pizza.PizzaGame import PizzaGame
 from game.vaisseau.VaisseauGame import VaisseauGame
 from game.Joueur import Joueur
+from game.video import Vid1
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
@@ -173,7 +174,10 @@ class GameLauncher:
 
                 pygame.display.flip()
 
-            
+    def video(self):
+        vid = Vid1(self.screen)
+        vid.run()
+        self.run()
 
 
     def acceuil(self):
@@ -230,7 +234,7 @@ class GameLauncher:
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bplay.collidepoint(event.pos):
-                        self.run()   
+                        self.video()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bscore.collidepoint(event.pos): 

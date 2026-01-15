@@ -21,9 +21,8 @@ Chaque mini-jeu dure environ **5 secondes** et le jeu comporte **5 niveaux de di
 ## ❤️ Système de jeu
 
 - **Nombre de mini-jeux** : 10
-- **Vies** : Oui
+- **Vies** : 3
 - **Timer** : Oui (≈ 5 secondes par mini-jeu)
-- **Difficulté progressive** : Oui (5 niveaux)
 
 Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, le joueur obtient son score avant de passer au mini-jeu suivant.
 
@@ -104,6 +103,9 @@ Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, 
 ```bash
 pip install pygame
 ```
+```bash
+pip install pyvidplayer2
+```
 
 ---
 
@@ -114,13 +116,6 @@ Depuis la racine du projet :
 ```bash
 python -m game.main
 ```
-
----
-
-## 🖥️ Plateforme
-
-- **Système supporté** : Linux
-- **Langue** : Français
 
 ---
 
@@ -143,17 +138,9 @@ python -m game.main
 
 ---
 
-## 🎓 Contexte
+## 🙏 Remerciements
 
-Projet réalisé dans le cadre d’une **Game Jam scolaire**.
-
----
-
-## 🙏 Crédits
-
-- **Audio** : self production
-- **Graphismes** : self production
-- **Remerciements** : *TheRealSullyG* (YouTube)
+*TheRealSullyG* (YouTube)
 
 ---
 

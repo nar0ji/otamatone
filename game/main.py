@@ -63,7 +63,7 @@ class GameLauncher:
         self.difficulty = 0
         nbGames = 0
         while self.joueur.get_lives() > 0 and self.running:
-            games_to_play = random.sample(self.all_games, 5)
+            games_to_play = random.sample(self.all_games, 1)
 
             for game_class in games_to_play:
                 if not self.running:
@@ -88,8 +88,9 @@ class GameLauncher:
                     self.status(points_earned, False)
 
                 nbGames += 1
-                if self.difficulty < 4 and nbGames % 5 == 0:
+                if self.difficulty < 4 :
                     self.difficulty += 1
+                    self.transition()
 
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
@@ -97,6 +98,26 @@ class GameLauncher:
 
         pygame.quit()
         sys.exit()
+
+    def transition(self):
+        pygame.display.set_caption("Transition")
+        background = pygame.transform.scale(pygame.image.load(f"artwork/{self.difficulty}/new.png").convert(), (self.WIDTH, self.HEIGHT))
+        self.screen.blit(background, (0,0))
+        transition_running = True
+        start_time = pygame.time.get_ticks()
+        transition_duration = 2000
+
+        while transition_running:
+
+            for event in pygame.event.get():
+                if event.type == pygame.QUIT:
+                    transition_running = False
+
+            current_time = pygame.time.get_ticks()
+            if current_time - start_time >= transition_duration:
+                transition_running = False
+
+            pygame.display.flip()
 
     def consignes_screen(self, game_class):
         if game_class not in self.vu:

@@ -64,7 +64,7 @@ class GameLauncher:
         self.difficulty = 0
         nbGames = 0
         while self.joueur.get_lives() > 0 and self.running:
-            games_to_play = random.sample(self.all_games, 1)
+            games_to_play = random.sample(self.all_games, 5)
 
             for game_class in games_to_play:
                 if not self.running:
@@ -89,7 +89,7 @@ class GameLauncher:
                     self.status(points_earned, False)
 
                 nbGames += 1
-                if self.difficulty < 4 :
+                if self.difficulty < 4 and nbGames % 5 == 0:
                     self.difficulty += 1
                     self.transition()
 
@@ -177,7 +177,8 @@ class GameLauncher:
     def video(self):
         vid = Vid1(self.screen)
         vid.run()
-        pygame.mixer.music.play()
+        if not pygame.mixer.music.get_busy(): 
+            pygame.mixer.music.play(-1)
         self.run()
 
 
@@ -219,7 +220,7 @@ class GameLauncher:
             cosmos_original, (imgSize * 2, imgSize * 2)
         )
 
-        #musiq
+        #music
         if not pygame.mixer.music.get_busy(): 
             pygame.mixer.music.play(-1)
         

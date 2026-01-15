@@ -47,14 +47,14 @@ class GameLauncher:
                           ProtectionGame, RituelGame, NettoyerGame, SauteGame,
                           PizzaGame, VaisseauGame]
 
-        self.consignes ={MeteorGame:["Météorites en vue !","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
+        self.consignes ={MeteorGame:["Météorites en vue","Détruit les météorites en activant le canon.","haut,bas,gauche,droite"],
                          PortailGame:["Swouch","Dirige le vaisseau pour traverser le portail.","haut,bas,gauche,droite"],
                          ChickenGame:["Nourrit Poulette","Fait manger toutes les graine à la poule.","haut,bas"],
                          EquilibreGame:["The floor is lava","Maintiens la boule en équilibre sur la platforme en penchant celle-ci.","gauche,droite"],
                          ProtectionGame:["Toujours vivant rassurez vous","Protège les personnages en déployant leurs boucliers au bon moment.","gauche,droite"],
                          RituelGame:["Rituel de recherche de l'Otamatone","Réalise le rituel en reproduisant de mémoire la séquence.","haut,bas,gauche,droite"],
                          NettoyerGame:["Nettoyage de printemps","Utilise l'éponge pour nettoyer la poussière.","haut,bas,gauche,droite"],
-                         SauteGame:["Saute mouton","Saute pour éviter les obstacles.","haut"],
+                         SauteGame:["Saute mon lapin","Saute pour éviter les obstacles.","haut"],
                          PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"],
                          VaisseauGame:["Regarde ta route idiot","Esquive les vaisseaux ennemies alcolisé","haut,bas,gauche,droite"]}
         self.vu = []

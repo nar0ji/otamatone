@@ -7,7 +7,7 @@ class RituelGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Rituel de recherche de l’instrument sacrée")
+        pygame.display.set_caption("Rituel de recherche de l'Otamatone")
 
         self.clock = pygame.time.Clock()
 

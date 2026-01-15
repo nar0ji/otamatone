@@ -7,7 +7,7 @@ class NettoyerGame:
         
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Nettoie le vaisseau")
+        pygame.display.set_caption("Nettoyage de printemps")
 
         self.clock = pygame.time.Clock()
 

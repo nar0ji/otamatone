@@ -6,7 +6,7 @@ class MeteorGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Détruit les météorites")
+        pygame.display.set_caption("Météorites en vue")
 
         self.background = pygame.image.load(f"artwork/{difficulty}/fondetoile.png").convert()
 

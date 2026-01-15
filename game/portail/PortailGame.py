@@ -7,7 +7,7 @@ class PortailGame:
         
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Traverse le portail")
+        pygame.display.set_caption("Swouch")
 
         self.clock = pygame.time.Clock()
 

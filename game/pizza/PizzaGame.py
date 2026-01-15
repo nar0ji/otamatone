@@ -8,7 +8,7 @@ class PizzaGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Mange les pizzas")
+        pygame.display.set_caption("C'est quand qu'on mange ?")
 
         self.clock = pygame.time.Clock()
 

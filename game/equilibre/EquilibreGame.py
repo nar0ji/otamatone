@@ -9,7 +9,7 @@ class EquilibreGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Equilibre au dessus de la lave")
+        pygame.display.set_caption("The floor is lava")
 
         self.background = pygame.image.load(f"artwork/{difficulty}/fondvolcan.png").convert()
 

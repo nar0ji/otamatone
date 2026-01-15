@@ -7,7 +7,7 @@ class ChickenGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Nourrit la poule")
+        pygame.display.set_caption("Nourrit Poulette")
 
         self.running = True
 

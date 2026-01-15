@@ -9,7 +9,7 @@ class ProtectionGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Protegeons nous des lasers")
+        pygame.display.set_caption("Toujours vivant rassurez vous")
 
         self.clock = pygame.time.Clock()
 

@@ -8,7 +8,22 @@ Dans un univers **alien déjanté**, les niveaux changent progressivement de **s
 
 ---
 
-## 🎮 Objectif du jeu
+## 🎬 Teaser
+
+Depuis toujours, les **Wiifiite** et les **Blootoofs** sont deux peuples aliens incapables de se comprendre.
+Deux cultures, deux langages… et un conflit silencieux qui traverse les étoiles.
+
+Mais un jour, au cœur du cosmos, une **mystérieuse mélodie résonne**.
+Guidés par cette musique inconnue, deux aliens — chacun issu d’un peuple différent — entrent en résonance. Pour la première fois, ils se comprennent.
+
+Convaincues que cette mélodie est la clé de la paix, elles se lancent dans un périple interstellaire à la recherche de **l’instrument sacré** qui en est à l’origine.
+
+De planète en planète, à travers des mondes toujours plus étranges, elles devront surmonter des épreuves **frénétiques, absurdes et imprévisibles…**
+Car seul l’artefact légendaire pourra réconcilier leurs deux peuples — avant que le chaos ne reprenne le dessus.
+
+🎶👽 **Saurez-vous les aider à retrouver l’Otamatone et sauver l’harmonie du cosmos ?** 🚀
+
+## 🎮 Objectifs du jeu
 
 - Survivre le plus longtemps possible
 - Enchaîner les mini-jeux sans perdre toutes ses vies
@@ -20,11 +35,10 @@ Chaque mini-jeu dure environ **5 secondes** et le jeu comporte **5 niveaux de di
 
 ## ❤️ Système de jeu
 
-- **Nombre de mini-jeux** : 10
+- **Nombre de mini-jeux différents** : 10
 - **Vies** : 3
-- **Timer** : Oui (≈ 5 secondes par mini-jeu)
 
-Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, le joueur obtient son score avant de passer au mini-jeu suivant.
+Avant de jouer a un mini-jeu pour la première fois, une **consigne** est affichée à l’écran. À la fin, le joueur obtient son score avant de passer au mini-jeu suivant.
 
 ---
 
@@ -33,24 +47,24 @@ Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, 
 ### 1️⃣ Météorites en vue
 - **Description** : Détruis les météorites en activant le canon.
 - **Touches** : ↑ ↓ ← →
-- **Objectif** : Éliminer les météorites avant la fin du temps imparti.
+- **Objectif** : Éliminer les météorites avant qu'elles ne touchent le vaisseau.
 
 ### 2️⃣ Swouch
 - **Description** : Dirige le vaisseau pour traverser le portail.
 - **Touches** : ↑ ↓ ← →
-- **Objectif** : Passer à travers le portail sans collision.
+- **Objectif** : Passer à travers le portail avant la fin du temps imparti.
 
-### 3️⃣ Nourrit Poulette
+### 3️⃣ Nourris Poulette
 - **Description** : Fais manger toutes les graines à la poule.
 - **Touches** : ↑ ↓
-- **Objectif** : Nourrir la poule avant la fin du temps.
+- **Objectif** : Nourrir la poule sans louper une seule graine.
 
 ### 4️⃣ The Floor Is Lava
 - **Description** : Maintiens la boule en équilibre sur la plateforme.
 - **Touches** : ← →
 - **Objectif** : Empêcher la boule de tomber.
 
-### 5️⃣ Toujours vivant rassurez-vous
+### 5️⃣ Toujours vivant, rassurez-vous
 - **Description** : Protège les personnages en activant leurs boucliers au bon moment.
 - **Touches** : ← →
 - **Objectif** : Déployer les boucliers au bon timing.
@@ -73,12 +87,12 @@ Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, 
 ### 9️⃣ C’est quand qu’on mange ?
 - **Description** : Mange les pizzas qui tombent du ciel.
 - **Touches** : ← →
-- **Objectif** : Attraper un maximum de pizzas.
+- **Objectif** : Attraper toutes les pizzas sans en louper une seule.
 
-### 🔟 Regarde ta route idiot
+### 🔟 Regarde ta route, idiot
 - **Description** : Esquive les vaisseaux ennemis alcoolisés.
 - **Touches** : ↑ ↓ ← →
-- **Objectif** : Survivre jusqu’à la fin du mini-jeu.
+- **Objectif** : Survivre sans toucher les autres vaisseaux jusqu’à la fin du mini-jeu.
 
 ---
 
@@ -126,6 +140,7 @@ uv run python -m game.main
 
 - **Graphismes** : faits maison
 - **Bruitage** : faits maison
+- **Son d'Otamatone** : Yuno
 - **Musique principale** : générée par IA
 
 ---
@@ -143,7 +158,8 @@ uv run python -m game.main
 
 ## 🙏 Remerciements
 
-*TheRealSullyG* (YouTube)
+**Yuno** (amie) pour le son d'Otamatone, utilisé dans les cinématiques du jeu
+**TheRealSullyG** (YouTube) pour les covers faites uniquement avec des Otamatones, écoutées pendant tout le développement de jeu
 
 ---
 

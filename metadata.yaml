@@ -27,9 +27,9 @@ members:  # Liste des membres de l'équipe (ajoutez un bloc par membre)
     momentgame: "Hello Kitty Island Adventure" # Jeu préféré du moment
     ostgame: "I Am Gonna Claw (Out your eyes then drown you to death) - Hades II"       # Bande son / musique de jeu vidéo préférée
     character: "Harmonie (Super Mario Galaxy)"                # Personnage préféré
-engine: "??" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Unity" "Unreal" "Custom/Python" "Custom/Javascript")
+engine: "Pygame" # Moteur de jeu utilisé (exemples : "Pygame" "Phaser" "Godot" "Unity" "Unreal" "Custom/Python" "Custom/Javascript")
 credits:
-  - audio: "self production"                          # Audio
+  - audio: "self production, Yuno pour le son d'Otamatone"                          # Audio
   - graphics: "self production"                       # Graphismes
   - thanks: "TheRealSullyG on Youtube" # Remerciements
 message: "" # Information ou message à ajouter, et qui ne correspondait à aucun item de ce template

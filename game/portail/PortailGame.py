@@ -71,11 +71,6 @@ class PortailGame:
             self.draw()
             self.clock.tick(60)
 
-        self.end_screen()
-
-    def end_screen(self):
-        print("GAME OVER" if self.game_over else "FIN DU JEU")
-
 
 if __name__ == "__main__":
     pygame.init()

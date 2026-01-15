@@ -71,10 +71,6 @@ class ChickenGame:
             self.update()
             self.draw()
             self.clock.tick(60)
-        self.end_screen()
-
-    def end_screen(self):
-        print("FIN DU JEU")
 
 
 if __name__ == "__main__":

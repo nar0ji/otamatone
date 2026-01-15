@@ -15,6 +15,7 @@ from game.pizza.PizzaGame import PizzaGame
 from game.vaisseau.VaisseauGame import VaisseauGame
 from game.Joueur import Joueur
 from game.video import Vid1
+from game.video import Vid2
 
 class GameLauncher:
     def __init__(self, width=1200, height=700):
@@ -91,6 +92,8 @@ class GameLauncher:
                 nbGames += 1
                 if self.difficulty < 4 and nbGames % 5 == 0:
                     self.difficulty += 1
+                    if self.difficulty == 4:
+                        self.end()
                     self.transition()
 
                 for event in pygame.event.get():
@@ -180,6 +183,12 @@ class GameLauncher:
         if not pygame.mixer.music.get_busy(): 
             pygame.mixer.music.play(-1)
         self.run()
+
+    def end(self):
+        vid = Vid2(self.screen)
+        vid.run()
+        if not pygame.mixer.music.get_busy():
+            pygame.mixer.music.play(-1)
 
 
     def acceuil(self):

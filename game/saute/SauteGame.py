@@ -7,7 +7,7 @@ class SauteGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Saute les WII")
+        pygame.display.set_caption("Saute mon lapin")
 
         self.running = True
 
@@ -66,10 +66,6 @@ class SauteGame:
             self.update()
             self.draw()
             self.clock.tick(60)
-        self.end_screen()
-
-    def end_screen(self):
-        print("FIN DU JEU")
 
 
 if __name__ == "__main__":

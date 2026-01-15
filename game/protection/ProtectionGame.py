@@ -9,7 +9,7 @@ class ProtectionGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Protegeons nous des lasers")
+        pygame.display.set_caption("Toujours vivant rassurez vous")
 
         self.clock = pygame.time.Clock()
 
@@ -97,11 +97,6 @@ class ProtectionGame:
             self.update()
             self.draw()
             self.clock.tick(60)
-
-        self.end_screen()
-
-    def end_screen(self):
-        print("GAME OVER" if self.game_over else "FIN DU JEU")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@ class PizzaGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Mange les pizzas")
+        pygame.display.set_caption("C'est quand qu'on mange ?")
 
         self.clock = pygame.time.Clock()
 
@@ -74,11 +74,6 @@ class PizzaGame:
             self.update()
             self.draw()
             self.clock.tick(60)
-
-        self.end_screen()
-
-    def end_screen(self):
-        print("GAME OVER" if self.game_over else "FIN DU JEU")
 
 
 if __name__ == "__main__":

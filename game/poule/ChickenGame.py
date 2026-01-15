@@ -7,7 +7,7 @@ class ChickenGame:
 
         self.WIDTH, self.HEIGHT = screen.get_size()
         self.screen = screen
-        pygame.display.set_caption("Nourrit la poule")
+        pygame.display.set_caption("Nourrit Poulette")
 
         self.running = True
 
@@ -71,10 +71,6 @@ class ChickenGame:
             self.update()
             self.draw()
             self.clock.tick(60)
-        self.end_screen()
-
-    def end_screen(self):
-        print("FIN DU JEU")
 
 
 if __name__ == "__main__":

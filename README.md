@@ -96,15 +96,18 @@ Avant chaque mini-jeu, une **consigne** est affichée à l’écran. À la fin, 
 ## 🛠️ Installation
 
 ### Prérequis
-- **Python** (version 3 recommandée)
-- **Pygame**
+- **Python** (version 3.12 recommandée)
+- **uv**
 
-### Installation de Pygame
+### Installation d'Otamatone
 ```bash
-pip install pygame
+git clone https://iut-info.univ-reims.fr/gitlab/four0169/game-jam-4
 ```
 ```bash
-pip install pyvidplayer2
+cd game-jam-4
+```
+```bash
+uv sync
 ```
 
 ---
@@ -114,7 +117,7 @@ pip install pyvidplayer2
 Depuis la racine du projet :
 
 ```bash
-python -m game.main
+uv run python -m game.main
 ```
 
 ---

@@ -27,6 +27,9 @@ class GameLauncher:
         self.consignefont = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 80)
         self.font = pygame.font.Font('artwork/font/AeroviasBrasilNF.ttf', 50)
 
+        programIcon = pygame.image.load('artwork/icon.png')
+        pygame.display.set_icon(programIcon)
+
         pygame.mixer.music.load("artwork/music/Otamatone_game.mp3")
         pygame.mixer.music.set_volume(0.5)
 
@@ -51,7 +54,7 @@ class GameLauncher:
                          ProtectionGame:["Toujours vivant rassurez vous","Protège les personnages en déployant leurs boucliers au bon moment.","gauche,droite"],
                          RituelGame:["Rituel de recherche de l'Otamatone","Réalise le rituel en reproduisant de mémoire la séquence.","haut,bas,gauche,droite"],
                          NettoyerGame:["Nettoyage de printemps","Utilise l'éponge pour nettoyer la poussière.","haut,bas,gauche,droite"],
-                         SauteGame:["Saute les Wii","Saute pour éviter les obstacles.","haut"],
+                         SauteGame:["Saute mouton","Saute pour éviter les obstacles.","haut"],
                          PizzaGame:["C'est quand qu'on mange ?","Mange les pizza qui tombe du ciel.", "gauche,droite"],
                          VaisseauGame:["Regarde ta route idiot","Esquive les vaisseaux ennemies alcolisé","haut,bas,gauche,droite"]}
         self.vu = []
@@ -220,8 +223,8 @@ class GameLauncher:
             mouse_pos = pygame.mouse.get_pos()
             hoverPlay = Bplay.collidepoint(mouse_pos)
             hoverScore = Bscore.collidepoint(mouse_pos)
-            BplayColor = (200, 50, 50) if hoverPlay else (150, 30, 30)
-            BscoreColor = (50, 200, 50) if hoverScore else (30, 150, 30)
+            BplayColor = (230, 124, 205) if hoverPlay else (232, 21, 183)
+            BscoreColor = (134, 237, 102) if hoverScore else (67, 227, 18)
 
             #draw
             pygame.draw.rect(self.screen, BplayColor, Bplay, border_radius=12)
@@ -239,7 +242,7 @@ class GameLauncher:
             )
 
             #texts
-            title = self.titlefont.render("OTAMATONE", True, (255, 255, 255))
+            title = pygame.transform.scale(pygame.image.load(f"artwork/logo.png"), (700, 300))
             start_text = self.font.render("START", True, (255, 255, 255))
             score_text = self.font.render("SCORE", True, (255, 255, 255))
             self.screen.blit(title, ((self.screen.get_width() // 2 - title.get_width() // 2), (self.screen.get_height() // 2 - title.get_height() // 2) - 200))

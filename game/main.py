@@ -177,6 +177,7 @@ class GameLauncher:
     def video(self):
         vid = Vid1(self.screen)
         vid.run()
+        pygame.mixer.music.play()
         self.run()
 
 
@@ -234,6 +235,7 @@ class GameLauncher:
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bplay.collidepoint(event.pos):
+                        pygame.mixer.music.fadeout(2000)
                         self.video()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:

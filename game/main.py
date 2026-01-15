@@ -64,7 +64,11 @@ class GameLauncher:
     def run(self):
         self.difficulty = 0
         nbGames = 0
+        if not pygame.mixer.music.get_busy(): 
+            pygame.mixer.music.play(-1)
         while self.joueur.get_lives() > 0 and self.running:
+            if not pygame.mixer.music.get_busy():
+                pygame.mixer.music.play(-1)
             games_to_play = random.sample(self.all_games, 5)
 
             for game_class in games_to_play:
@@ -99,6 +103,9 @@ class GameLauncher:
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         self.running = False
+
+            if not pygame.mixer.music.get_busy():
+                pygame.mixer.music.play(-1)
 
         pygame.quit()
         sys.exit()
@@ -180,15 +187,11 @@ class GameLauncher:
     def video(self):
         vid = Vid1(self.screen)
         vid.run()
-        if not pygame.mixer.music.get_busy(): 
-            pygame.mixer.music.play(-1)
         self.run()
 
     def end(self):
         vid = Vid2(self.screen)
         vid.run()
-        if not pygame.mixer.music.get_busy():
-            pygame.mixer.music.play(-1)
 
 
     def acceuil(self):
@@ -245,7 +248,6 @@ class GameLauncher:
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if Bplay.collidepoint(event.pos):
-                        pygame.mixer.music.fadeout(2000)
                         self.video()
 
                 if event.type == pygame.MOUSEBUTTONDOWN:
